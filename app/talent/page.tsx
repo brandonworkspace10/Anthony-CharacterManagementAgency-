@@ -8,7 +8,7 @@ import { Cta } from "@/components/cta";
 export const metadata: Metadata = {
   title: "Our Talent — Tribute Artists, Characters & Party Entertainers",
   description:
-    "Browse Michael Jackson and Elvis tribute artists, Santa Claus, Spider-Man, clowns, jugglers, face painters, balloon artists and actors available across the East Coast.",
+    "Browse Michael Jackson and Elvis tribute artists, Santa Claus, Spider-Man, clowns, jugglers, face painters, balloon artists and actors — as many performers as your event needs.",
   alternates: { canonical: "/talent" },
 };
 

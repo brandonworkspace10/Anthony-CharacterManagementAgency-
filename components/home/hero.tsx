@@ -54,7 +54,7 @@ export function Hero() {
             <span className="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink">
               Now booking
             </span>
-            Holiday &amp; 2027 dates<span className="hidden sm:inline"> · Maine to Florida</span>
+            Holiday &amp; 2027 dates
           </motion.p>
 
           <SplitHeading
@@ -73,7 +73,7 @@ export function Hero() {
             className="mt-7 max-w-[540px] text-[17px] leading-relaxed text-mist sm:text-[18.5px]"
           >
             Need one character or a whole cast? Just call — we&apos;ll provide as many performers as your event needs
-            and handle every detail from first call to final bow, anywhere from Maine to Florida.
+            and handle every detail from first call to final bow.
           </motion.p>
 
           {/* Quick finder */}

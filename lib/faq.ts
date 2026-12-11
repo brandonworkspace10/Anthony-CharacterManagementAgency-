@@ -1,5 +1,3 @@
-import { site } from "./site";
-
 export const faqs = [
   {
     q: "How much does it cost to book a performer?",
@@ -10,8 +8,8 @@ export const faqs = [
     a: "As early as you can — especially for Saturdays, holiday weekends and December, when Santa and holiday-party dates go fast. That said, reach out even if your event is soon; we'll always check.",
   },
   {
-    q: "Do you travel to my area?",
-    a: `We book performers across ${site.states.length} East Coast states, from Maine to Florida. Availability varies by performer and location, and travel fees may apply — if they do, they're included in your quote before you book.`,
+    q: "Do your performers come to me?",
+    a: "Yes — our performers come to your home, venue, office or event. Tell us where your event is and we'll confirm availability. If a travel fee applies, it's included in your quote before you book.",
   },
   {
     q: "Where can performers appear?",
@@ -31,6 +29,6 @@ export const faqs = [
   },
   {
     q: "I'm a performer. Can I join your roster?",
-    a: "We're always looking for reliable, professional talent on the East Coast. Head to the Join the roster page and tell us about your act.",
+    a: "We're always looking for reliable, professional talent. Head to the Join the roster page and tell us about your act.",
   },
 ];

@@ -1,9 +1,8 @@
 "use client";
 
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { acts } from "@/lib/acts";
-import { site } from "@/lib/site";
 import { Container, Eyebrow } from "../ui";
 import { EASE, Reveal, SplitHeading } from "../motion";
 
@@ -11,10 +10,10 @@ const photoCount = acts.reduce((n, a) => n + a.gallery.length, 0);
 const videoCount = acts.reduce((n, a) => n + a.videos.length, 0);
 
 const stats = [
-  { value: site.states.length, label: "States served, Maine to Florida" },
   { value: acts.length, label: "Specialties under one roof" },
   { value: photoCount, label: "Real event photos — no stock" },
   { value: videoCount, label: "Performance videos to preview" },
+  { value: 1, label: "Call to book your whole cast" },
 ];
 
 const pillars = [
@@ -72,42 +71,8 @@ export function Why() {
           ))}
         </ul>
 
-        <ServiceArea />
       </Container>
     </section>
-  );
-}
-
-function ServiceArea() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
-  return (
-    <div ref={ref} className="mt-24 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <h3 className="font-display text-[clamp(30px,3.4vw,46px)] font-extrabold leading-[1] tracking-[-0.04em]">
-          From Maine <span className="font-serif font-normal italic text-gold">to</span> Florida.
-        </h3>
-        <p className="mt-5 max-w-md text-[16.5px] leading-relaxed text-mist">
-          Our performers cover the whole East Coast, with deep roots in New Jersey and New York. Availability varies
-          by performer and location — ask about your date and we&apos;ll tell you straight.
-        </p>
-      </div>
-      <ul className="grid grid-cols-4 gap-2 sm:grid-cols-8">
-        {site.states.map(([abbr, name], i) => (
-          <motion.li
-            key={abbr}
-            title={name}
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.7, delay: i * 0.045, ease: EASE }}
-            className="group relative flex aspect-square flex-col items-center justify-center rounded-2xl border border-line bg-ink transition-colors duration-300 hover:border-gold/50 hover:bg-gold/10"
-          >
-            <span className="font-display text-[22px] font-bold tracking-[-0.02em] text-cream group-hover:text-gold">{abbr}</span>
-            <span className="mt-0.5 hidden px-1 text-center text-[10px] leading-tight text-mist sm:block">{name}</span>
-          </motion.li>
-        ))}
-      </ul>
-    </div>
   );
 }
 

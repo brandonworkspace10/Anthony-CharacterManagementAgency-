@@ -1,7 +1,7 @@
 # East Coast Entertainment
 
 Marketing and booking site for East Coast Entertainment, an independent booking agency for tribute artists,
-costumed characters, party entertainers and on-camera talent from Maine to Florida.
+costumed characters, party entertainers and on-camera talent — one performer or a whole cast.
 
 **Stack:** Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4, Motion, Lenis smooth scroll.
 
@@ -17,7 +17,7 @@ npm run build      # production build (all pages prerender statically)
 
 | What | File |
 | --- | --- |
-| Phone, email, socials, service states | `lib/site.ts` |
+| Phone, email, socials | `lib/site.ts` |
 | Acts: copy, photos, videos, SEO, occasions | `lib/acts.ts` |
 | FAQ (also emitted as FAQPage schema) | `lib/faq.ts` |
 | Photo manifest (size + blur placeholder) | `lib/media.json` |

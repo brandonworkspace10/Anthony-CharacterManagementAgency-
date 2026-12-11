@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "face painter",
     "balloon artist",
     "juggler",
-    "party entertainment NJ",
+    "party entertainment company",
     "kids party entertainers",
     "corporate event entertainment",
   ],
@@ -73,7 +73,6 @@ const jsonLd = {
   description: site.description,
   slogan: site.tagline,
   image: `${site.url}/media/mj/13.webp`,
-  areaServed: site.states.map(([, name]) => ({ "@type": "State", name })),
   sameAs: site.socials.map((s) => s.href),
   hasOfferCatalog: {
     "@type": "OfferCatalog",

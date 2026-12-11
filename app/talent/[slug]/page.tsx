@@ -49,7 +49,6 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
     url: `${site.url}/talent/${act.slug}`,
     image: act.gallery.slice(0, 4).map((g) => `${site.url}${g.src}`),
     provider: { "@id": `${site.url}/#business` },
-    areaServed: site.states.map(([, name]) => ({ "@type": "State", name })),
   };
 
   return (

@@ -59,8 +59,8 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
   };
 
   const validate = (s: number) => {
-    if (s === 1 && !lead.city.trim() && !lead.state) {
-      return "Add your city or state so we can check performer availability.";
+    if (s === 1 && !lead.city.trim()) {
+      return "Add your event's city or town so we can check performer availability.";
     }
     if (s === 2) {
       if (!lead.name.trim()) return "Please add your name.";
@@ -201,29 +201,18 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
                     onChange={(v) => set("occasion", v)}
                   />
                 </Field>
-                <div className="grid gap-5 sm:grid-cols-3">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Event date">
                     <input type="date" value={lead.date} onChange={(e) => set("date", e.target.value)} className={input} />
                   </Field>
-                  <Field label="City / town">
+                  <Field label="Event city / town">
                     <input
                       value={lead.city}
                       onChange={(e) => set("city", e.target.value)}
-                      placeholder="e.g. Freehold"
+                      placeholder="Where's the party?"
                       autoComplete="address-level2"
                       className={input}
                     />
-                  </Field>
-                  <Field label="State">
-                    <select value={lead.state} onChange={(e) => set("state", e.target.value)} className={input + " cursor-pointer"}>
-                      <option value="">Select…</option>
-                      {site.states.map(([abbr, name]) => (
-                        <option key={abbr} value={abbr}>
-                          {name}
-                        </option>
-                      ))}
-                      <option value="Other">Somewhere else</option>
-                    </select>
                   </Field>
                 </div>
                 <Field label="Expected guests" group>

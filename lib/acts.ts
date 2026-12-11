@@ -141,7 +141,7 @@ export const acts: Act[] = [
     ],
     seoTitle: "Michael Jackson Impersonator for Hire",
     seoDescription:
-      "Book a Michael Jackson tribute artist for birthdays, Sweet 16s, corporate events and festivals in NJ, NY, PA and up and down the East Coast.",
+      "Book a Michael Jackson tribute artist for birthdays, Sweet 16s, corporate events and festivals.",
   },
   {
     slug: "elvis-tribute",
@@ -171,7 +171,7 @@ export const acts: Act[] = [
     ],
     seoTitle: "Elvis Impersonator for Hire",
     seoDescription:
-      "Book a live-singing Elvis tribute artist for milestone birthdays, anniversaries, weddings, senior communities and corporate events on the East Coast.",
+      "Book a live-singing Elvis tribute artist for milestone birthdays, anniversaries, weddings, senior communities and corporate events.",
   },
   {
     slug: "santa-claus",
@@ -198,7 +198,7 @@ export const acts: Act[] = [
     videos: [],
     seoTitle: "Santa Claus for Hire — Home Visits & Holiday Parties",
     seoDescription:
-      "Book Santa Claus for home visits, office holiday parties, schools and tree lightings in NJ, NY, PA and across the East Coast. Elf helpers available.",
+      "Book Santa Claus for home visits, office holiday parties, schools and tree lightings. Elf helpers available.",
   },
   {
     slug: "spider-man",
@@ -225,7 +225,7 @@ export const acts: Act[] = [
     videos: [],
     seoTitle: "Spider-Man Party Character for Hire",
     seoDescription:
-      "Book a Spider-Man party character for kids' birthday parties, daycares and community events in NJ, NY, PA and up and down the East Coast.",
+      "Book a Spider-Man party character for kids' birthday parties, daycares and community events.",
   },
   {
     slug: "party-entertainers",
@@ -256,7 +256,7 @@ export const acts: Act[] = [
     videos: [],
     seoTitle: "Clowns, Jugglers, Face Painters & Balloon Artists for Hire",
     seoDescription:
-      "Book clowns, jugglers, face painters and balloon artists for kids' parties, schools, libraries, camps and festivals across the East Coast.",
+      "Book clowns, jugglers, face painters and balloon artists for kids' parties, schools, libraries, camps and festivals.",
   },
   {
     slug: "actors-pranksters",
@@ -283,7 +283,7 @@ export const acts: Act[] = [
     videos: [],
     seoTitle: "Actors & Pranksters for Hire — On-Camera Talent",
     seoDescription:
-      "Book professional actors, on-camera talent and staged pranks for productions, content shoots, brand activations and parties on the East Coast.",
+      "Book professional actors, on-camera talent and staged pranks for productions, content shoots, brand activations and parties.",
   },
 ];
 

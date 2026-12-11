@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const perks = [
   ["More bookings, less chasing", "We bring the clients and handle the back-and-forth, so you can focus on the show."],
-  ["Events that fit you", "Birthdays, corporate parties, festivals, holiday visits and productions across the East Coast."],
+  ["Events that fit you", "Birthdays, corporate parties, festivals, holiday visits and productions."],
   ["A team behind you", "Clear event details up front and one point of contact for every booking."],
 ];
 
@@ -35,7 +35,7 @@ export default function JoinPage() {
           <Reveal delay={0.35}>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-mist">
               We&apos;re always looking for reliable, professional talent — tribute artists, costumed characters,
-              variety performers and actors from Maine to Florida.
+              variety performers and actors.
             </p>
           </Reveal>
           <ul className="mt-10 grid gap-6">

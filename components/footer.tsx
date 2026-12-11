@@ -12,7 +12,7 @@ export function Footer() {
             <Logo />
             <p className="mt-6 text-[15px] leading-relaxed text-mist">
               An independent entertainment booking agency. One call books tribute artists, Santa, superheroes,
-              party entertainers and on-camera talent — from Maine to Florida.
+              party entertainers and on-camera talent — as many performers as your event needs.
             </p>
             <div className="mt-6 flex flex-col gap-1.5 text-[15px]">
               <a href={site.phoneHref} className="font-semibold text-cream hover:text-gold">
@@ -60,12 +60,6 @@ export function Footer() {
           </FooterCol>
         </div>
 
-        <div className="mt-16 border-t border-line pt-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-mist/70">Serving the East Coast</p>
-          <p className="mt-3 text-[14px] leading-relaxed text-mist">
-            {site.states.map(([, name]) => name).join(" · ")}
-          </p>
-        </div>
 
         <div aria-hidden className="pointer-events-none mt-14 select-none overflow-hidden">
           <p className="whitespace-nowrap font-display text-[17vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-white/[0.035] lg:text-[13.5vw]">
