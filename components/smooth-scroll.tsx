@@ -13,8 +13,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const instance = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Higher lerp = tighter tracking of the wheel. 0.16 keeps a light polish without the "on ice" glide.
+      lerp: 0.16,
       smoothWheel: true,
       autoRaf: true,
       anchors: { offset: -88 },
