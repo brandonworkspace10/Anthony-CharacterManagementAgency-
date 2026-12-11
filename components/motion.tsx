@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "motion/react";
+import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode, type ElementType } from "react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -157,8 +157,27 @@ function goldAt(t: number) {
   return "rgb(232,54,79)";
 }
 
-const CHAR_STAGGER = 0.028;
-const CHAR_DURATION = 0.95;
+/** Seconds each letter takes to morph, and the delay between neighbouring letters. */
+const CHAR_DURATION = 0.85;
+const CHAR_STAGGER = 0.026;
+
+/**
+ * Gooey-text curve: blur is huge only at the very start/end of a letter's
+ * morph and falls to 0 fast, so letters read sharp for most of it. Paired with
+ * a hard alpha threshold, the blur shows up as liquid edges, not haze.
+ */
+function paintGlyph(el: HTMLElement, f: number) {
+  if (f >= 1) {
+    el.style.opacity = "1";
+    el.style.filter = "";
+  } else if (f <= 0) {
+    el.style.opacity = "0";
+    el.style.filter = "";
+  } else {
+    el.style.opacity = String(Math.pow(f, 0.4));
+    el.style.filter = `blur(${Math.min(6 / f - 6, 24).toFixed(2)}px)`;
+  }
+}
 
 type Glyph = { ch: string; color?: string; accent: boolean };
 
@@ -176,10 +195,11 @@ function toWords([lead, ending]: [string, string]) {
 
 /**
  * A headline that cycles through whole sentences, each a lead (display font)
- * plus an ending (gold italic serif). Nothing moves: the old and new sentences
- * sit on the same spot and morph letter by letter, left to right. A gooey
- * alpha-threshold filter (only on while morphing) makes the blurring letters
- * melt into each other like liquid instead of simply cross-fading.
+ * plus an ending (gold italic serif). Nothing moves: two layers share one spot
+ * and every letter melts into the next sentence's letter, sweeping left to
+ * right. Driven by one rAF loop (no per-letter animation objects); the threshold
+ * filter is only applied mid-morph so resting text stays crisp. Pauses off
+ * screen, cleans up after itself, and stays static for reduced motion.
  */
 export function MorphHeadline({
   sentences,
@@ -195,90 +215,146 @@ export function MorphHeadline({
   hold?: number;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
+  const gridRef = useRef<HTMLSpanElement>(null);
+  const layerEls = useRef<(HTMLSpanElement | null)[]>([null, null]);
   const filterId = "morph-goo-" + useId().replaceAll(":", "");
   const inView = useInView(ref);
   const reduce = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [cycled, setCycled] = useState(false);
-  const [settled, setSettled] = useState(-1);
-  const morphing = !reduce && settled !== index;
-
-  const words = toWords(sentences[index]);
-  const letters = words.reduce((n, w) => n + w.length, 0);
-  const start = cycled ? 0.08 : delay;
-
-  // Keep the goo filter on only while letters are mid-morph; at rest the text renders crisp.
-  useEffect(() => {
-    if (reduce) return;
-    const t = setTimeout(() => setSettled(index), (start + 0.12 + letters * CHAR_STAGGER + CHAR_DURATION + 0.15) * 1000);
-    return () => clearTimeout(t);
-  }, [index, reduce, start, letters]);
+  /** Which sentence each of the two layers is showing. */
+  const [layers, setLayers] = useState<[number, number]>([0, 1 % sentences.length]);
+  const run = useRef<{ active: 0 | 1; intro: boolean; raf: number; finish: (() => void) | null }>({
+    active: 0,
+    intro: false,
+    raf: 0,
+    finish: null,
+  });
 
   useEffect(() => {
-    if (reduce || !inView) return;
-    const id = setInterval(() => {
-      setCycled(true);
-      setIndex((i) => (i + 1) % sentences.length);
-    }, hold);
-    return () => clearInterval(id);
-  }, [reduce, inView, hold, sentences.length]);
+    const s = run.current;
+    const grid = gridRef.current;
+    const L = layerEls.current;
+    if (!grid || !L[0] || !L[1]) return;
+    const glyphs = (el: HTMLElement) => Array.from(el.querySelectorAll<HTMLElement>("[data-g]"));
 
-  let k = 0;
+    if (reduce) {
+      s.intro = true;
+      L[s.active]!.style.opacity = "1";
+      glyphs(L[s.active]!).forEach((g) => paintGlyph(g, 1));
+      return;
+    }
+    if (!inView) return;
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const morph = (from: HTMLElement | null, to: HTMLElement, settle: () => void, next: () => void) => {
+      const out = from ? glyphs(from) : [];
+      const inc = glyphs(to);
+      inc.forEach((g) => paintGlyph(g, 0));
+      to.style.opacity = "1";
+      grid.style.filter = `url(#${filterId}) blur(0.35px)`;
+      const n = Math.max(out.length, inc.length);
+      const t0 = performance.now();
+
+      s.finish = () => {
+        cancelAnimationFrame(s.raf);
+        inc.forEach((g) => paintGlyph(g, 1));
+        if (from) from.style.opacity = "0";
+        grid.style.filter = "";
+        s.finish = null;
+        settle();
+      };
+
+      const frame = (now: number) => {
+        const t = (now - t0) / 1000;
+        for (let i = 0; i < n; i++) {
+          const f = Math.min(1, Math.max(0, (t - i * CHAR_STAGGER) / CHAR_DURATION));
+          if (inc[i]) paintGlyph(inc[i], f);
+          if (out[i]) paintGlyph(out[i], 1 - f);
+        }
+        if (t >= CHAR_DURATION + CHAR_STAGGER * (n - 1)) {
+          s.finish?.();
+          next();
+        } else {
+          s.raf = requestAnimationFrame(frame);
+        }
+      };
+      s.raf = requestAnimationFrame(frame);
+    };
+
+    const cycle = () => {
+      timer = setTimeout(() => {
+        const from = s.active;
+        const to = (1 - from) as 0 | 1;
+        morph(
+          L[from],
+          L[to]!,
+          () => {
+            s.active = to;
+            // The layer that just faded out quietly loads the sentence after next.
+            setLayers((prev) => {
+              const nextLayers = [...prev] as [number, number];
+              nextLayers[from] = (prev[to] + 1) % sentences.length;
+              return nextLayers;
+            });
+          },
+          cycle,
+        );
+      }, hold);
+    };
+
+    if (!s.intro) {
+      s.intro = true;
+      timer = setTimeout(() => morph(null, L[s.active]!, () => {}, cycle), delay * 1000);
+    } else {
+      cycle();
+    }
+
+    return () => {
+      clearTimeout(timer);
+      s.finish?.(); // snap any half-finished morph to its end state
+    };
+  }, [inView, reduce, hold, delay, sentences.length, filterId]);
+
   return (
     <h1 ref={ref} className={className} aria-label={sentences[0].join(" ")}>
-      <svg aria-hidden className="absolute h-0 w-0">
+      <svg aria-hidden focusable="false" className="absolute h-0 w-0">
         <filter id={filterId}>
           <feColorMatrix
             in="SourceGraphic"
             type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"
           />
         </filter>
       </svg>
-      <span
-        aria-hidden
-        className="grid"
-        style={{ filter: morphing ? `url(#${filterId}) blur(0.5px)` : undefined }}
-      >
-        <AnimatePresence initial>
-          <span key={index} className="col-start-1 row-start-1 self-start">
-            {words.map((word, wi) => (
-              <Fragment key={wi}>
+      <span ref={gridRef} aria-hidden className="grid">
+        {[0, 1].map((li) => (
+          <span
+            key={li}
+            ref={(n) => {
+              layerEls.current[li] = n;
+            }}
+            className="col-start-1 row-start-1 self-start select-none"
+            style={{ opacity: 0 }}
+          >
+            {toWords(sentences[layers[li]]).map((word, wi, all) => (
+              <Fragment key={`${layers[li]}-${wi}`}>
                 <span
                   className={
                     "inline-block whitespace-nowrap " +
                     (word[0]?.accent ? "pr-[0.08em] font-serif font-normal italic tracking-normal" : "")
                   }
                 >
-                  {word.map((g) => {
-                    const i = k++;
-                    return (
-                      <motion.span
-                        key={i}
-                        className="inline-block"
-                        style={g.color ? { color: g.color } : undefined}
-                        initial={reduce ? false : { opacity: 0, filter: "blur(14px)" }}
-                        animate={{
-                          opacity: 1,
-                          filter: "blur(0px)",
-                          transition: { duration: CHAR_DURATION, ease: "easeInOut", delay: start + 0.12 + i * CHAR_STAGGER },
-                        }}
-                        exit={{
-                          opacity: 0,
-                          filter: "blur(14px)",
-                          transition: { duration: CHAR_DURATION, ease: "easeInOut", delay: i * CHAR_STAGGER },
-                        }}
-                      >
-                        {g.ch}
-                      </motion.span>
-                    );
-                  })}
+                  {word.map((g, ci) => (
+                    <span key={ci} data-g className="inline-block" style={g.color ? { color: g.color } : undefined}>
+                      {g.ch}
+                    </span>
+                  ))}
                 </span>
-                {wi < words.length - 1 ? " " : null}
+                {wi < all.length - 1 ? " " : null}
               </Fragment>
             ))}
           </span>
-        </AnimatePresence>
+        ))}
       </span>
     </h1>
   );
