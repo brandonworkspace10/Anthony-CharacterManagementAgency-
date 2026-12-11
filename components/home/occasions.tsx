@@ -52,20 +52,24 @@ export function Occasions() {
                 className="mt-5 max-w-4xl font-display text-[clamp(36px,4.4vw,62px)] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance"
               />
             </div>
-            <Reveal delay={0.1} className="flex flex-col gap-6 lg:items-end">
-              <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/65 lg:text-right">
+            <Reveal delay={0.1}>
+              <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/65">
                 Tell us the occasion and how many characters you need. We&apos;ll provide every performer — and
                 handle the rest.
               </p>
-              <div className="flex gap-3" role="group" aria-label="Browse occasions">
-                <ArrowButton dir={-1} disabled={atStart} onClick={() => step(-1)} />
-                <ArrowButton dir={1} disabled={atEnd} onClick={() => step(1)} />
-              </div>
             </Reveal>
           </div>
         </Container>
 
-        <div className="mt-10">
+        <div className="relative mt-10">
+          {/* Side arrows, centred on the card photos so the gold reads against the image. */}
+          <ArrowButton
+            dir={-1}
+            hidden={atStart}
+            onClick={() => step(-1)}
+            className="left-2 sm:left-4 lg:left-[max(0.75rem,calc((100vw-1320px)/2))]"
+          />
+          <ArrowButton dir={1} hidden={atEnd} onClick={() => step(1)} className="right-2 sm:right-4 lg:right-6" />
           <div
             ref={track}
             onScroll={sync}
@@ -132,17 +136,30 @@ export function Occasions() {
   );
 }
 
-function ArrowButton({ dir, disabled, onClick }: { dir: 1 | -1; disabled: boolean; onClick: () => void }) {
+function ArrowButton({
+  dir,
+  hidden,
+  onClick,
+  className,
+}: {
+  dir: 1 | -1;
+  hidden: boolean;
+  onClick: () => void;
+  className: string;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={disabled}
+      disabled={hidden}
       aria-label={dir === 1 ? "Next occasions" : "Previous occasions"}
-      className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-white text-ink shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-cream active:scale-95 disabled:pointer-events-none disabled:opacity-35"
+      className={
+        "absolute top-[calc(82vw*0.3125)] z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold bg-ink/20 text-gold backdrop-blur-[3px] transition-all duration-300 [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.45))] hover:scale-110 hover:bg-gold hover:text-ink active:scale-95 disabled:pointer-events-none disabled:opacity-0 sm:top-[125px] sm:h-12 sm:w-12 lg:top-[112px] lg:h-14 lg:w-14 " +
+        className
+      }
     >
-      <svg viewBox="0 0 20 20" className={"h-5 w-5 " + (dir === -1 ? "rotate-180" : "")} fill="none" aria-hidden>
-        <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <svg viewBox="0 0 20 20" className={"h-5 w-5 lg:h-6 lg:w-6 " + (dir === -1 ? "rotate-180" : "")} fill="none" aria-hidden>
+        <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>
   );
