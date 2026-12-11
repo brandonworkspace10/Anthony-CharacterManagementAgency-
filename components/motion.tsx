@@ -176,7 +176,9 @@ function paintLayer(el: HTMLElement, f: number) {
     el.style.filter = "";
   } else {
     el.style.opacity = String(Math.pow(f, 0.4));
-    el.style.filter = `blur(${Math.min(2 / f - 2, MORPH_MAX_BLUR).toFixed(2)}px)`;
+    // Colour crossfade: leaving letters dim into the dark background, arriving ones brighten into
+    // their colour. The threshold filter makes alpha all-or-nothing, so brightness does the fading.
+    el.style.filter = `blur(${Math.min(2 / f - 2, MORPH_MAX_BLUR).toFixed(2)}px) brightness(${Math.pow(f, 0.8).toFixed(3)})`;
   }
 }
 
