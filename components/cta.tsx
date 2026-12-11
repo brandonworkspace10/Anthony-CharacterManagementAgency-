@@ -34,7 +34,7 @@ export function Cta({
               text={title}
               className="max-w-3xl font-display text-[clamp(42px,6vw,88px)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance"
             />
-            <Reveal delay={0.25}>
+            <Reveal delay={0.12}>
               <p className="mt-7 max-w-xl text-[17.5px] leading-relaxed text-cream/75">
                 Tell us the date and the occasion. We&apos;ll check availability and send a clear quote — free, with
                 no obligation.

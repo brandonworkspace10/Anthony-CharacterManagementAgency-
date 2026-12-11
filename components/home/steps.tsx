@@ -39,7 +39,7 @@ export function Steps() {
             text="Booked in minutes. *Remembered for years.*"
             className="mt-5 font-display text-[clamp(38px,5vw,68px)] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance"
           />
-          <Reveal delay={0.2}>
+          <Reveal delay={0.1}>
             <p className="mt-7 max-w-md text-[17px] leading-relaxed text-mist">
               No marketplace to sift through and no chasing ten different performers. However many characters you
               need, it&apos;s one call, one point of contact and one quote.

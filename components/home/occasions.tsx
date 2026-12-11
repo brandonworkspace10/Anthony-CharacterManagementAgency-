@@ -52,7 +52,7 @@ export function Occasions() {
                 className="mt-5 max-w-4xl font-display text-[clamp(36px,4.4vw,62px)] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance"
               />
             </div>
-            <Reveal delay={0.2}>
+            <Reveal delay={0.1}>
               <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/65">
                 Tell us the occasion and how many characters you need. We&apos;ll provide every performer — and
                 handle the rest.

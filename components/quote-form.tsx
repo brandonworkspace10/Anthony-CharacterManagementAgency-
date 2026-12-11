@@ -107,7 +107,7 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
                 className="h-full rounded-full bg-gold"
                 initial={false}
                 animate={{ width: i <= step ? "100%" : "0%" }}
-                transition={{ duration: 0.7, ease: EASE }}
+                transition={{ duration: 0.42, ease: EASE }}
               />
             </div>
             <p className={"mt-2.5 text-[12.5px] font-medium " + (i <= step ? "text-cream" : "text-mist/70")}>
@@ -125,7 +125,7 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
             initial={{ opacity: 0, x: dir * 50 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: dir * -50 }}
-            transition={{ duration: 0.45, ease: EASE }}
+            transition={{ duration: 0.27, ease: EASE }}
           >
             {step === 0 ? (
               <Step title="Who do you want at your event?" hint="Choose as many as you like — or let us recommend.">
@@ -367,14 +367,14 @@ function Done({ lead, sent }: { lead: QuoteLead; sent: boolean }) {
       id="quote"
       initial={{ opacity: 0, y: 30, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.8, ease: EASE }}
+      transition={{ duration: 0.48, ease: EASE }}
       className="relative overflow-hidden rounded-[32px] border border-gold/30 bg-ink-2 p-8 sm:p-12"
     >
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/20 blur-[90px]" />
       <motion.div
         initial={{ scale: 0, rotate: -30 }}
         animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.2 }}
+        transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}
         className="grid h-16 w-16 place-items-center rounded-full bg-gold text-[28px] text-ink"
       >
         {sent ? "✓" : "✦"}

@@ -62,7 +62,7 @@ export function Roster({ initial = "all", syncUrl = false }: { initial?: Filter;
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: 0.25 }}
           className="mt-6 min-h-[28px] max-w-2xl text-[16px] text-mist"
         >
           {active ? active.blurb : "Six specialties, one booking agency. Tap any act to see real photos and videos."}
@@ -75,11 +75,11 @@ export function Roster({ initial = "all", syncUrl = false }: { initial?: Filter;
             <motion.li
               key={a.slug}
               layout
-              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.8, delay: i * 0.05, ease: EASE }}
+              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.4, delay: i * 0.03, ease: EASE }}
             >
               <ActCard act={a} priority={i < 3} />
             </motion.li>

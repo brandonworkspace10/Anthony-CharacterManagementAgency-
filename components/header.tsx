@@ -53,7 +53,7 @@ export function Header() {
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: hidden ? -110 : 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: EASE }}
+        transition={{ duration: 0.42, ease: EASE }}
         className="fixed inset-x-0 top-0 z-50"
         onMouseLeave={() => setMega(false)}
       >
@@ -71,13 +71,14 @@ export function Header() {
             </Link>
 
             <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-              <button
-                type="button"
+              <Link
+                href="/talent"
                 onMouseEnter={() => setMega(true)}
                 onFocus={() => setMega(true)}
-                onClick={() => setMega((v) => !v)}
+                onClick={() => setMega(false)}
                 aria-expanded={mega}
                 aria-controls="mega-menu"
+                aria-haspopup="true"
                 className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[14.5px] font-medium text-cream/80 transition-colors hover:text-cream"
               >
                 Talent
@@ -91,7 +92,7 @@ export function Header() {
                 >
                   <path d="M3 4.5l3 3 3-3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </button>
+              </Link>
               {links.map((l) => (
                 <Link
                   key={l.href}
@@ -148,7 +149,7 @@ export function Header() {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.55, ease: EASE }}
+                transition={{ duration: 0.33, ease: EASE }}
                 className="hidden overflow-hidden lg:block"
               >
                 <div className="mx-auto grid max-w-[1320px] grid-cols-6 gap-4 px-8 pb-8 pt-2">
@@ -157,7 +158,7 @@ export function Header() {
                       key={a.slug}
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.05 + i * 0.04, ease: EASE }}
+                      transition={{ duration: 0.36, delay: 0.03 + i * 0.04, ease: EASE }}
                     >
                       <Link
                         href={`/talent/${a.slug}`}
@@ -203,7 +204,7 @@ export function Header() {
             initial={{ clipPath: "circle(0% at calc(100% - 44px) 38px)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 44px) 38px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 44px) 38px)" }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.48, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[45] flex flex-col overflow-y-auto bg-ink px-6 pb-10 pt-28 lg:hidden"
             data-lenis-prevent
           >
@@ -214,7 +215,7 @@ export function Header() {
                     key={l.href}
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.25 + i * 0.04, ease: EASE }}
+                    transition={{ duration: 0.42, delay: 0.12 + i * 0.04, ease: EASE }}
                   >
                     <Link
                       href={l.href}
@@ -231,7 +232,7 @@ export function Header() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.7, ease: EASE }}
+              transition={{ duration: 0.42, delay: 0.35, ease: EASE }}
               className="mt-8 grid gap-3"
             >
               <ButtonLink href="/book" onClick={() => setMenu(false)} className="w-full">

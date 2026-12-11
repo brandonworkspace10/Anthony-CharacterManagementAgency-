@@ -54,18 +54,18 @@ export function Spotlight() {
             text="The King of Pop, *live* in your room."
             className="mt-5 font-display text-[clamp(40px,5.6vw,76px)] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance"
           />
-          <Reveal delay={0.15}>
+          <Reveal delay={0.07}>
             <p className="mt-7 max-w-xl text-[17.5px] leading-relaxed text-mist">{mj.intro}</p>
           </Reveal>
           <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-line sm:grid-cols-3">
             {mj.highlights.map((h, i) => (
-              <Reveal as="li" key={h.title} delay={0.1 + i * 0.08} className="bg-ink p-6">
+              <Reveal as="li" key={h.title} delay={0.05 + i * 0.08} className="bg-ink p-6">
                 <p className="font-display text-[17px] font-bold leading-tight tracking-[-0.02em]">{h.title}</p>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-mist">{h.text}</p>
               </Reveal>
             ))}
           </ul>
-          <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-3">
+          <Reveal delay={0.15} className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href={`/book?act=${mj.slug}`}>Check MJ availability</ButtonLink>
             <ButtonLink href={`/talent/${mj.slug}`} variant="ghost">
               Watch {mj.videos.length} performance videos

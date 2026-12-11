@@ -29,7 +29,7 @@ export function JoinForm() {
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: EASE }}
+        transition={{ duration: 0.48, ease: EASE }}
         className="rounded-[32px] border border-gold/30 bg-ink-2 p-8 sm:p-12"
       >
         <h2 className="font-display text-[clamp(30px,3.6vw,44px)] font-extrabold leading-[1] tracking-[-0.045em]">

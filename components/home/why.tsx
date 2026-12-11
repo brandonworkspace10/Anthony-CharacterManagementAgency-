@@ -83,7 +83,7 @@ function CountUp({ to, className }: { to: number; className?: string }) {
   const [val, setVal] = useState(reduce ? to : 0);
   useEffect(() => {
     if (!inView || reduce) return;
-    const c = animate(0, to, { duration: 1.8, ease: EASE, onUpdate: (v) => setVal(Math.round(v)) });
+    const c = animate(0, to, { duration: 1.08, ease: EASE, onUpdate: (v) => setVal(Math.round(v)) });
     return () => c.stop();
   }, [inView, to, reduce]);
   return (

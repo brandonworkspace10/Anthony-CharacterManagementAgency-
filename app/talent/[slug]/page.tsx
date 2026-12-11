@@ -67,7 +67,7 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
             </Reveal>
             <div className="mt-6 space-y-5">
               {act.body.map((p, i) => (
-                <Reveal key={i} delay={0.08 * i}>
+                <Reveal key={i} delay={0.04 * i}>
                   <p className="text-[18px] leading-relaxed text-cream/85 text-pretty">{p}</p>
                 </Reveal>
               ))}

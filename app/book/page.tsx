@@ -30,11 +30,11 @@ export default function BookPage() {
           <SplitHeading
             as="h1"
             immediate
-            delay={0.1}
+            delay={0.05}
             text="Let's book your *showstopper.*"
             className="mt-5 font-display text-[clamp(44px,5.6vw,80px)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance"
           />
-          <Reveal delay={0.35}>
+          <Reveal delay={0.17}>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-mist">
               Three quick steps. We&apos;ll check performer availability for your date and come back with a clear
               quote.
@@ -42,7 +42,7 @@ export default function BookPage() {
           </Reveal>
           <ul className="mt-10 grid gap-5">
             {promises.map(([t, d], i) => (
-              <Reveal as="li" key={t} delay={0.45 + i * 0.08} className="flex gap-4">
+              <Reveal as="li" key={t} delay={0.23 + i * 0.08} className="flex gap-4">
                 <span className="mt-1 text-gold">✦</span>
                 <span>
                   <span className="block font-display text-[17px] font-bold tracking-[-0.02em]">{t}</span>
@@ -51,7 +51,7 @@ export default function BookPage() {
               </Reveal>
             ))}
           </ul>
-          <Reveal delay={0.7}>
+          <Reveal delay={0.35}>
             <div className="mt-10 rounded-[24px] border border-line p-6">
               <p className="text-[14px] text-mist">Rather talk it through?</p>
               <a
@@ -70,7 +70,7 @@ export default function BookPage() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.2}>
+        <Reveal delay={0.1}>
           <Suspense fallback={<QuoteForm />}>
             <QuoteFormFromUrl />
           </Suspense>

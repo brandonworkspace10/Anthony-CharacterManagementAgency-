@@ -24,7 +24,7 @@ export function ActHero({ act }: { act: Act }) {
           <motion.nav
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.48 }}
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-[13px] text-mist"
           >
@@ -38,7 +38,7 @@ export function ActHero({ act }: { act: Act }) {
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+            transition={{ duration: 0.48, delay: 0.05, ease: EASE }}
             className="mt-8 text-[13px] font-semibold uppercase tracking-[0.22em] text-cream/60"
           >
             {act.name}
@@ -46,14 +46,14 @@ export function ActHero({ act }: { act: Act }) {
           <SplitHeading
             as="h1"
             immediate
-            delay={0.15}
+            delay={0.07}
             text={act.headline}
             className="mt-4 font-display text-[clamp(44px,6.6vw,96px)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance"
           />
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
+            transition={{ duration: 0.54, delay: 0.28, ease: EASE }}
             className="mt-7 max-w-xl text-[17.5px] leading-relaxed text-mist"
           >
             {act.intro}
@@ -62,7 +62,7 @@ export function ActHero({ act }: { act: Act }) {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
+            transition={{ duration: 0.54, delay: 0.35, ease: EASE }}
             className="mt-9 flex flex-wrap gap-3"
           >
             <ButtonLink href={`/book?act=${act.slug}`}>Check availability</ButtonLink>
@@ -76,7 +76,7 @@ export function ActHero({ act }: { act: Act }) {
           <motion.dl
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.9 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
             className="mt-12 grid gap-6 border-t border-line pt-8 sm:grid-cols-2"
           >
             <div>
@@ -109,14 +109,14 @@ export function ActHero({ act }: { act: Act }) {
         <motion.div
           initial={{ clipPath: "inset(12% 12% 12% 12% round 32px)", opacity: 0 }}
           animate={{ clipPath: "inset(0% 0% 0% 0% round 32px)", opacity: 1 }}
-          transition={{ duration: 1.4, delay: 0.2, ease: EASE }}
+          transition={{ duration: 0.84, delay: 0.1, ease: EASE }}
           className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-[32px] ring-1 ring-white/10"
         >
           <motion.div style={{ y, opacity: fade }} className="absolute -inset-y-[6%] inset-x-0">
             <motion.div
               initial={{ scale: 1.2 }}
               animate={{ scale: 1 }}
-              transition={{ duration: 1.8, delay: 0.2, ease: EASE }}
+              transition={{ duration: 1.08, delay: 0.1, ease: EASE }}
               className="relative h-full w-full"
             >
               <Image
@@ -147,7 +147,7 @@ export function MobileBookBar({ act }: { act: Act }) {
     <motion.div
       initial={{ y: 120 }}
       animate={{ y: nearEnd ? 120 : 0 }}
-      transition={{ duration: 0.6, delay: nearEnd ? 0 : 0.4, ease: EASE }}
+      transition={{ duration: 0.36, delay: nearEnd ? 0 : 0.4, ease: EASE }}
       className="fixed inset-x-3 bottom-3 z-40 flex gap-2 rounded-full border border-white/12 bg-ink/85 p-2 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:hidden"
     >
       <a

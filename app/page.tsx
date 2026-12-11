@@ -43,7 +43,7 @@ export default function Home() {
                 className="mt-5 font-display text-[clamp(44px,6vw,84px)] font-extrabold leading-[0.95] tracking-[-0.05em]"
               />
             </div>
-            <Reveal delay={0.15}>
+            <Reveal delay={0.07}>
               <ButtonLink href="/talent" variant="ghost">
                 View full roster
               </ButtonLink>

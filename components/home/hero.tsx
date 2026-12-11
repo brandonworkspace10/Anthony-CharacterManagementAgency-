@@ -48,7 +48,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+            transition={{ duration: 0.48, delay: 0.05, ease: EASE }}
             className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-[13px] text-cream/85 backdrop-blur"
           >
             <span className="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink">
@@ -60,8 +60,8 @@ export function Hero() {
           <SplitHeading
             as="h1"
             immediate
-            delay={0.2}
-            stagger={0.07}
+            delay={0.1}
+            stagger={0.04}
             text="Book the act they'll talk about *for years.*"
             className="mt-7 font-display text-[clamp(44px,7.4vw,104px)] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance"
           />
@@ -69,7 +69,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
+            transition={{ duration: 0.54, delay: 0.38, ease: EASE }}
             className="mt-7 max-w-[540px] text-[17px] leading-relaxed text-mist sm:text-[18.5px]"
           >
             Need one character or a whole cast? Just call — we&apos;ll provide as many performers as your event needs
@@ -80,7 +80,7 @@ export function Hero() {
           <motion.form
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.9, ease: EASE }}
+            transition={{ duration: 0.54, delay: 0.45, ease: EASE }}
             onSubmit={(e) => {
               e.preventDefault();
               router.push(`/talent?occasion=${occasion}`);
@@ -130,7 +130,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.1 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
             className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14.5px]"
           >
             <a href={site.phoneHref} className="inline-flex items-center gap-2 font-semibold text-cream hover:text-gold">
@@ -146,7 +146,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.6, delay: 0.3, ease: EASE }}
+          transition={{ duration: 0.96, delay: 0.15, ease: EASE }}
           style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 1400 }}
           className="pause-on-hover relative h-[460px] sm:h-[560px] lg:h-[calc(100svh-120px)] lg:max-h-[820px]"
         >

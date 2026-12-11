@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { MotionProvider } from "@/components/motion-provider";
+import { PrefetchRoutes } from "@/components/prefetch";
 import { acts } from "@/lib/acts";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             >
               Skip to content
             </a>
+            <PrefetchRoutes />
             <Header />
             <main id="main">{children}</main>
             <Footer />

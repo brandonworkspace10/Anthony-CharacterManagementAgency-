@@ -24,11 +24,11 @@ export default function TalentPage() {
           <SplitHeading
             as="h1"
             immediate
-            delay={0.1}
+            delay={0.05}
             text="Find the act that *fits your crowd.*"
             className="mt-5 max-w-4xl font-display text-[clamp(46px,7vw,100px)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance"
           />
-          <Reveal delay={0.4}>
+          <Reveal delay={0.2}>
             <p className="mt-7 max-w-xl text-[17.5px] leading-relaxed text-mist">
               Filter by occasion, open any act to see real photos and performance videos, then request a quote in
               about two minutes.

@@ -28,11 +28,11 @@ export default function JoinPage() {
           <SplitHeading
             as="h1"
             immediate
-            delay={0.1}
+            delay={0.05}
             text="Bring your act to *our stage.*"
             className="mt-5 font-display text-[clamp(44px,5.6vw,80px)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance"
           />
-          <Reveal delay={0.35}>
+          <Reveal delay={0.17}>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-mist">
               We&apos;re always looking for reliable, professional talent — tribute artists, costumed characters,
               variety performers and actors.
@@ -40,14 +40,14 @@ export default function JoinPage() {
           </Reveal>
           <ul className="mt-10 grid gap-6">
             {perks.map(([t, d], i) => (
-              <Reveal as="li" key={t} delay={0.45 + i * 0.08} className="border-l-2 border-gold/60 pl-5">
+              <Reveal as="li" key={t} delay={0.23 + i * 0.08} className="border-l-2 border-gold/60 pl-5">
                 <p className="font-display text-[19px] font-bold tracking-[-0.02em]">{t}</p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-mist">{d}</p>
               </Reveal>
             ))}
           </ul>
         </div>
-        <Reveal delay={0.2}>
+        <Reveal delay={0.1}>
           <JoinForm />
         </Reveal>
       </Container>

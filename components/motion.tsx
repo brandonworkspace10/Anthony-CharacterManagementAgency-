@@ -9,7 +9,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 18,
   className,
   as = "div",
 }: {
@@ -27,7 +27,7 @@ export function Reveal({
       initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
+      transition={{ duration: 0.54, delay, ease: EASE }}
     >
       {children}
     </M>
@@ -42,7 +42,7 @@ export function SplitHeading({
   text,
   as = "h2",
   className,
-  stagger = 0.06,
+  stagger = 0.035,
   delay = 0,
   immediate = false,
 }: {
@@ -79,7 +79,7 @@ export function SplitHeading({
             <motion.span
               initial={reduce ? false : { y: "110%", rotate: 3 }}
               animate={show ? { y: "0%", rotate: 0 } : undefined}
-              transition={{ duration: 1.05, ease: EASE, delay: delay + i * stagger }}
+              transition={{ duration: 0.63, ease: EASE, delay: delay + i * stagger }}
               className={
                 "inline-block origin-bottom-left will-change-transform " +
                 (t.accent ? "font-serif italic font-normal tracking-normal gold-text pr-[0.08em]" : "")
@@ -113,14 +113,14 @@ export function ImageReveal({
       initial={reduce ? { opacity: 0 } : { clipPath: "inset(18% 18% 18% 18% round 28px)", opacity: 0 }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0% round 28px)", opacity: 1 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 1.3, delay, ease: EASE }}
+      transition={{ duration: 0.78, delay, ease: EASE }}
     >
       <motion.div
         className="h-full w-full"
         initial={reduce ? false : { scale: 1.25 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-        transition={{ duration: 1.6, delay, ease: EASE }}
+        transition={{ duration: 0.96, delay, ease: EASE }}
       >
         {children}
       </motion.div>
@@ -134,7 +134,7 @@ export const staggerParent: Variants = {
 };
 export const staggerChild: Variants = {
   hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.54, ease: EASE } },
 };
 
 export { EASE };

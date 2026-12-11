@@ -47,7 +47,7 @@ export function Gallery({ images }: { images: Img[] }) {
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-            transition={{ duration: 0.9, delay: (i % 4) * 0.06, ease: EASE }}
+            transition={{ duration: 0.54, delay: (i % 4) * 0.06, ease: EASE }}
             className="mb-3 break-inside-avoid sm:mb-4"
           >
             <button
@@ -85,7 +85,7 @@ export function Gallery({ images }: { images: Img[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/95 backdrop-blur-xl"
             onClick={() => setIndex(null)}
             onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
@@ -103,7 +103,7 @@ export function Gallery({ images }: { images: Img[] }) {
                 initial={{ opacity: 0, x: dir * 80, scale: dir === 0 ? 0.94 : 1 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: dir * -80 }}
-                transition={{ duration: 0.6, ease: EASE }}
+                transition={{ duration: 0.36, ease: EASE }}
                 className="relative h-[82vh] w-[92vw] max-w-[1200px]"
                 onClick={(e) => e.stopPropagation()}
               >

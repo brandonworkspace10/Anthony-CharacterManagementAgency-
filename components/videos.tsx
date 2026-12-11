@@ -46,7 +46,7 @@ function VideoGrid({ videos, className, spanWide = false }: { videos: Video[]; c
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-            transition={{ duration: 0.9, delay: (i % 4) * 0.07, ease: EASE }}
+            transition={{ duration: 0.54, delay: (i % 4) * 0.07, ease: EASE }}
             className={spanWide && wide ? "sm:col-span-2 sm:h-full" : ""}
           >
             <div

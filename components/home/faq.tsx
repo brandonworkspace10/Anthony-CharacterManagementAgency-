@@ -21,7 +21,7 @@ export function Faq() {
             text="Good to *know.*"
             className="mt-5 font-display text-[clamp(40px,5vw,68px)] font-extrabold leading-[0.98] tracking-[-0.045em]"
           />
-          <Reveal delay={0.2}>
+          <Reveal delay={0.1}>
             <p className="mt-6 max-w-sm text-[16.5px] leading-relaxed text-mist">
               Still wondering about something? Call or text{" "}
               <a href={site.phoneHref} className="font-semibold text-cream underline decoration-gold/50 underline-offset-4 hover:text-gold">
@@ -75,7 +75,7 @@ export function Faq() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.55, ease: EASE }}
+                      transition={{ duration: 0.33, ease: EASE }}
                       className="overflow-hidden"
                     >
                       <p className="max-w-2xl pb-7 pr-14 text-[16px] leading-relaxed text-mist">{f.a}</p>
