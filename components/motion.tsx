@@ -199,18 +199,16 @@ function toWords([lead, ending]: [string, string]) {
  * plus an ending (gold italic serif). Nothing moves: two layers share one spot
  * and the whole sentence melts into the next at once. Driven by one rAF loop; the threshold
  * filter is only applied mid-morph so resting text stays crisp. Pauses off
- * screen, cleans up after itself, and stays static for reduced motion.
+ * screen, cleans up after itself, and stays static for reduced motion. The
+ * first sentence is already on screen at load — only the ones after it morph.
  */
 export function MorphHeadline({
   sentences,
   className = "",
-  delay = 0,
   hold = 6000,
 }: {
   sentences: [lead: string, ending: string][];
   className?: string;
-  /** Seconds before the first sentence appears. */
-  delay?: number;
   /** Milliseconds each sentence stays on screen. */
   hold?: number;
 }) {
@@ -222,9 +220,8 @@ export function MorphHeadline({
   const reduce = useReducedMotion();
   /** Which sentence each of the two layers is showing. */
   const [layers, setLayers] = useState<[number, number]>([0, 1 % sentences.length]);
-  const run = useRef<{ active: 0 | 1; intro: boolean; raf: number; finish: (() => void) | null }>({
+  const run = useRef<{ active: 0 | 1; raf: number; finish: (() => void) | null }>({
     active: 0,
-    intro: false,
     raf: 0,
     finish: null,
   });
@@ -234,16 +231,11 @@ export function MorphHeadline({
     const grid = gridRef.current;
     const L = layerEls.current;
     if (!grid || !L[0] || !L[1]) return;
-    if (reduce) {
-      s.intro = true;
-      paintLayer(L[s.active]!, 1);
-      return;
-    }
-    if (!inView) return;
+    if (reduce || !inView) return;
 
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const morph = (from: HTMLElement | null, to: HTMLElement, settle: () => void, next: () => void) => {
+    const morph = (from: HTMLElement, to: HTMLElement, settle: () => void, next: () => void) => {
       paintLayer(to, 0);
       grid.style.filter = `url(#${filterId}) blur(0.35px)`;
       const t0 = performance.now();
@@ -251,7 +243,7 @@ export function MorphHeadline({
       s.finish = () => {
         cancelAnimationFrame(s.raf);
         paintLayer(to, 1);
-        if (from) paintLayer(from, 0);
+        paintLayer(from, 0);
         grid.style.filter = "";
         s.finish = null;
         settle();
@@ -263,7 +255,7 @@ export function MorphHeadline({
         const x = Math.min(1, t / MORPH_DURATION);
         const f = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
         paintLayer(to, f);
-        if (from) paintLayer(from, 1 - f);
+        paintLayer(from, 1 - f);
         if (x >= 1) {
           s.finish?.();
           next();
@@ -279,7 +271,7 @@ export function MorphHeadline({
         const from = s.active;
         const to = (1 - from) as 0 | 1;
         morph(
-          L[from],
+          L[from]!,
           L[to]!,
           () => {
             s.active = to;
@@ -295,18 +287,13 @@ export function MorphHeadline({
       }, hold);
     };
 
-    if (!s.intro) {
-      s.intro = true;
-      timer = setTimeout(() => morph(null, L[s.active]!, () => {}, cycle), delay * 1000);
-    } else {
-      cycle();
-    }
+    cycle();
 
     return () => {
       clearTimeout(timer);
       s.finish?.(); // snap any half-finished morph to its end state
     };
-  }, [inView, reduce, hold, delay, sentences.length, filterId]);
+  }, [inView, reduce, hold, sentences.length, filterId]);
 
   return (
     <h1 ref={ref} className={className} aria-label={sentences[0].join(" ")}>
@@ -327,7 +314,8 @@ export function MorphHeadline({
               layerEls.current[li] = n;
             }}
             className="col-start-1 row-start-1 self-start select-none"
-            style={{ opacity: 0 }}
+            // The first sentence is server-rendered and visible on load; only later ones morph in.
+            style={{ opacity: li === 0 ? 1 : 0 }}
           >
             {toWords(sentences[layers[li]]).map((word, wi, all) => (
               <Fragment key={`${layers[li]}-${wi}`}>

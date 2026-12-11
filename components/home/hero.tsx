@@ -66,7 +66,6 @@ export function Hero() {
           </motion.p>
 
           <MorphHeadline
-            delay={0.1}
             sentences={HEADLINES}
             className="mt-7 font-display text-[clamp(44px,7.4vw,104px)] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance"
           />
