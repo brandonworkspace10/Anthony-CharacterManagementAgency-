@@ -31,8 +31,8 @@ const pillars = [
     text: "Your quote spells out the act, the timing and any travel fee before you commit to anything.",
   },
   {
-    title: "Matched to your crowd",
-    text: "Toddlers, teens, executives or a 90th birthday — we recommend the performer and format that fits the room.",
+    title: "One character or a full cast",
+    text: "A single surprise visit or a dozen performers working the room — we provide as many as your event needs.",
   },
 ];
 

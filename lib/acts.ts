@@ -268,7 +268,7 @@ export const acts: Act[] = [
       "Professional actors, on-camera talent and creative performers for productions, content, brand activations and the kind of harmless surprise your guests will replay for years.",
     body: [
       "Our actors work on film sets, podcasts and branded content — and they bring that same polish to live events. Cast a character for a launch, a role for your shoot, or a staged prank that turns a party into a punchline.",
-      "Tell us what you have in mind and we'll match you with the right talent and put together a clear quote.",
+      "Tell us what you have in mind — one actor or a full cast — and we'll line up the talent and put together a clear quote.",
     ],
     highlights: [
       { title: "On-camera ready", text: "Experienced on sets, shoots and studio productions." },

@@ -11,6 +11,7 @@ import { useLenis } from "./smooth-scroll";
 import { EASE } from "./motion";
 import { PhoneIcon } from "./ui";
 
+const COUNTS = ["1", "2", "3–5", "6–10", "10+", "Not sure"];
 const GUESTS = ["Under 25", "25–50", "50–100", "100–250", "250+"];
 const CONTACT = ["Call", "Text", "Email"];
 const STEPS = ["The act", "The event", "Your details"];
@@ -34,6 +35,7 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
   const [lead, setLead] = useState<QuoteLead>({
     kind: "quote",
     acts: initialActs,
+    count: "",
     occasion: "",
     date: "",
     city: "",
@@ -126,7 +128,7 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
             transition={{ duration: 0.45, ease: EASE }}
           >
             {step === 0 ? (
-              <Step title="Who do you want at your event?" hint="Choose one or more — or let us recommend.">
+              <Step title="Who do you want at your event?" hint="Choose as many as you like — or let us recommend.">
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
                   {acts.map((a) => {
                     const on = lead.acts.includes(a.name);
@@ -184,6 +186,9 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
                 >
                   {lead.acts.length === 0 ? "✓ Not sure yet — recommend something for me" : "Not sure yet? Clear and let us recommend"}
                 </button>
+                <Field label="How many performers?" group>
+                  <Chips options={COUNTS} value={lead.count} onChange={(v) => set("count", v)} />
+                </Field>
               </Step>
             ) : null}
 

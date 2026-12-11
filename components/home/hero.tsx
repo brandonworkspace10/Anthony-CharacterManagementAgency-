@@ -72,9 +72,8 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
             className="mt-7 max-w-[540px] text-[17px] leading-relaxed text-mist sm:text-[18.5px]"
           >
-            We match your event with the right performer, handle every detail from first call to final bow, and
-            deliver the moment your guests remember — at birthdays, holiday parties and corporate events from Maine
-            to Florida.
+            Need one character or a whole cast? Just call — we&apos;ll provide as many performers as your event needs
+            and handle every detail from first call to final bow, anywhere from Maine to Florida.
           </motion.p>
 
           {/* Quick finder */}

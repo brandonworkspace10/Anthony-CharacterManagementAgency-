@@ -45,6 +45,7 @@ export async function POST(req: Request) {
     lead = {
       kind: "quote",
       acts: Array.isArray(body.acts) ? body.acts.map((a) => clean(a, 120)).filter(Boolean).slice(0, 10) : [],
+      count: clean(body.count, 40),
       occasion: clean(body.occasion, 120),
       date: clean(body.date, 40),
       city: clean(body.city, 120),

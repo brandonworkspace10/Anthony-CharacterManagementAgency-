@@ -18,8 +18,8 @@ export const faqs = [
     a: "Homes, backyards, party venues, restaurants, offices, schools, libraries, camps, senior communities, festivals and film sets. If guests can gather there, we can usually make it work.",
   },
   {
-    q: "Can I book more than one act for the same event?",
-    a: "Absolutely — it's one of the biggest reasons people book through us. Pair a tribute show with face painting, add balloon décor to a Spider-Man party, or bring Santa and an elf. One inquiry covers it all.",
+    q: "Can I book more than one performer for the same event?",
+    a: "Absolutely — it's what we do best. Ask for as many characters as your event needs: a Spider-Man and a team of face painters, Santa plus elves, or a full cast for a festival or corporate event. One call or one inquiry covers them all.",
   },
   {
     q: "What do I need to have ready on the day?",

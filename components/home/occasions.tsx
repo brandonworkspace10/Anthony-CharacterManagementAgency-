@@ -54,8 +54,8 @@ export function Occasions() {
             </div>
             <Reveal delay={0.2}>
               <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/65">
-                Tell us the occasion and the crowd. We&apos;ll recommend the performer who fits — and handle the
-                rest.
+                Tell us the occasion and how many characters you need. We&apos;ll provide every performer — and
+                handle the rest.
               </p>
             </Reveal>
           </div>

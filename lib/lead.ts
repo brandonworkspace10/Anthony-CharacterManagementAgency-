@@ -3,6 +3,7 @@ import { site } from "./site";
 export type QuoteLead = {
   kind: "quote";
   acts: string[];
+  count: string;
   occasion: string;
   date: string;
   city: string;
@@ -33,6 +34,7 @@ export function leadToText(l: Lead): string {
     return [
       "Entertainment booking inquiry",
       `Act(s): ${l.acts.join(", ") || "Not sure — please recommend"}`,
+      `Performers needed: ${l.count || "—"}`,
       `Occasion: ${l.occasion || "—"}`,
       `Date: ${l.date || "—"}`,
       `Location: ${[l.city, l.state].filter(Boolean).join(", ") || "—"}`,

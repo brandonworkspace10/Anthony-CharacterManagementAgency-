@@ -8,18 +8,18 @@ import { Reveal, SplitHeading } from "../motion";
 const steps = [
   {
     n: "01",
-    title: "Tell us about your event",
-    text: "Pick the act (or ask us to recommend one), then share the date, location and the crowd. It takes about two minutes — or just call.",
+    title: "Tell us who you need",
+    text: "One Santa, a Spider-Man and two face painters, or a full cast of characters — tell us what you're picturing, plus the date and location. Takes about two minutes, or just call.",
   },
   {
     n: "02",
-    title: "Get your performer & a clear quote",
-    text: "We confirm availability, match you with the right performer and send one all-in quote — any travel fee included up front.",
+    title: "We line up every performer",
+    text: "We confirm availability for every character you asked for and send one all-in quote — any travel fee included up front.",
   },
   {
     n: "03",
     title: "Enjoy the show",
-    text: "Your performer arrives ready, in character and on time. You get to be a guest at your own party.",
+    text: "Your performers arrive ready, in character and on time. You get to be a guest at your own party.",
   },
 ];
 
@@ -41,8 +41,8 @@ export function Steps() {
           />
           <Reveal delay={0.2}>
             <p className="mt-7 max-w-md text-[17px] leading-relaxed text-mist">
-              No marketplace to sift through and no chasing ten different performers. One agency, one point of
-              contact, one quote.
+              No marketplace to sift through and no chasing ten different performers. However many characters you
+              need, it&apos;s one call, one point of contact and one quote.
             </p>
             <div className="mt-9">
               <ButtonLink href="/book">Start your quote</ButtonLink>
