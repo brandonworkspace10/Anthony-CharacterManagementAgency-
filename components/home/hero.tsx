@@ -7,7 +7,15 @@ import { useState } from "react";
 import { heroWall, occasions } from "@/lib/acts";
 import { site } from "@/lib/site";
 import { ButtonLink, Container, PhoneIcon } from "../ui";
-import { EASE, SplitHeading } from "../motion";
+import { EASE, MorphText, SplitHeading } from "../motion";
+
+/** The last line of the headline cycles through these, each melting into the next. */
+const HEADLINE_ENDINGS = [
+  "for years.",
+  "with characters they love.",
+  "long after the cake.",
+  "in every photo.",
+];
 
 export function Hero() {
   const router = useRouter();
@@ -62,7 +70,15 @@ export function Hero() {
             immediate
             delay={0.1}
             stagger={0.04}
-            text="Book the act they'll talk about *for years.*"
+            text="Book the act they'll talk about"
+            label="Book the act they'll talk about for years."
+            suffix={
+              <MorphText
+                delay={0.4}
+                phrases={HEADLINE_ENDINGS}
+                className="font-serif font-normal italic tracking-normal"
+              />
+            }
             className="mt-7 font-display text-[clamp(44px,7.4vw,104px)] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance"
           />
 
