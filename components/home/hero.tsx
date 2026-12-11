@@ -7,14 +7,14 @@ import { useState } from "react";
 import { heroWall, occasions } from "@/lib/acts";
 import { site } from "@/lib/site";
 import { ButtonLink, Container, PhoneIcon } from "../ui";
-import { EASE, MorphText, SplitHeading } from "../motion";
+import { EASE, MorphHeadline } from "../motion";
 
-/** The last line of the headline cycles through these, each melting into the next. */
-const HEADLINE_ENDINGS = [
-  "for years.",
-  "with characters they love.",
-  "long after the cake.",
-  "in every photo.",
+/** Whole headline sentences the hero cycles through: [lead, gold ending]. */
+const HEADLINES: [string, string][] = [
+  ["Book the act they'll talk about", "for years."],
+  ["Bring the characters kids love", "to the party."],
+  ["Give your guests a moment", "to remember."],
+  ["One call brings the whole cast", "to your door."],
 ];
 
 export function Hero() {
@@ -65,20 +65,9 @@ export function Hero() {
             Holiday &amp; 2027 dates
           </motion.p>
 
-          <SplitHeading
-            as="h1"
-            immediate
+          <MorphHeadline
             delay={0.1}
-            stagger={0.04}
-            text="Book the act they'll talk about"
-            label="Book the act they'll talk about for years."
-            suffix={
-              <MorphText
-                delay={0.4}
-                phrases={HEADLINE_ENDINGS}
-                className="font-serif font-normal italic tracking-normal"
-              />
-            }
+            sentences={HEADLINES}
             className="mt-7 font-display text-[clamp(44px,7.4vw,104px)] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance"
           />
 

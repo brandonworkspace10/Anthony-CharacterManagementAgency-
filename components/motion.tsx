@@ -45,14 +45,8 @@ export function SplitHeading({
   stagger = 0.035,
   delay = 0,
   immediate = false,
-  suffix,
-  label,
 }: {
   text: string;
-  /** Rendered after the split words, e.g. a <MorphText />. */
-  suffix?: ReactNode;
-  /** Accessible name; defaults to the text. */
-  label?: string;
   as?: ElementType;
   className?: string;
   stagger?: number;
@@ -77,7 +71,7 @@ export function SplitHeading({
   const show = immediate || inView;
 
   return (
-    <Tag ref={ref} className={className} aria-label={label ?? text.replaceAll("*", "")}>
+    <Tag ref={ref} className={className} aria-label={text.replaceAll("*", "")}>
       <span aria-hidden>
         {tokens.map((t, i) => (
           <Fragment key={i}>
@@ -97,7 +91,6 @@ export function SplitHeading({
           {i < tokens.length - 1 ? " " : null}
           </Fragment>
         ))}
-        {suffix ? <> {suffix}</> : null}
       </span>
     </Tag>
   );
@@ -147,86 +140,104 @@ export const staggerChild: Variants = {
 export { EASE };
 
 /**
- * Cycles through phrases in place. Outgoing words blur and drift up while the
- * next phrase's words sharpen in on the same spot, so one line melts into the
- * next. Space is reserved for the longest phrase, so nothing around it jumps.
+ * A headline that cycles through whole sentences. Each sentence is a lead
+ * (display font) plus an ending (gold italic serif). Outgoing words blur and
+ * drift up while the next sentence sharpens in on the same spot, left to right.
+ * The block's height glides to fit the current sentence, so there's never a gap
+ * under a short line.
  */
-export function MorphText({
-  phrases,
+export function MorphHeadline({
+  sentences,
   className = "",
   delay = 0,
-  hold = 2600,
+  hold = 4800,
 }: {
-  phrases: string[];
+  sentences: [lead: string, ending: string][];
   className?: string;
-  /** Seconds before the first phrase appears. */
+  /** Seconds before the first sentence appears. */
   delay?: number;
-  /** Milliseconds each phrase stays on screen. */
+  /** Milliseconds each sentence stays on screen. */
   hold?: number;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
+  const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref);
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const first = useRef(true);
   const [cycled, setCycled] = useState(false);
+  const [current, setCurrent] = useState<HTMLElement | null>(null);
+  const [height, setHeight] = useState<number | null>(null);
 
   useEffect(() => {
     if (reduce || !inView) return;
-    const start = first.current ? delay * 1000 + 600 : 0;
-    let id: ReturnType<typeof setInterval> | undefined;
-    const t = setTimeout(() => {
-      first.current = false;
-      id = setInterval(() => {
-        setCycled(true);
-        setIndex((i) => (i + 1) % phrases.length);
-      }, hold);
-    }, start);
-    return () => {
-      clearTimeout(t);
-      clearInterval(id);
-    };
-  }, [reduce, inView, delay, hold, phrases.length]);
+    const id = setInterval(() => {
+      setCycled(true);
+      setIndex((i) => (i + 1) % sentences.length);
+    }, hold);
+    return () => clearInterval(id);
+  }, [reduce, inView, hold, sentences.length]);
 
-  const words = phrases[index].split(" ");
-  const enterDelay = cycled ? 0.18 : delay;
+  useEffect(() => {
+    if (!current) return;
+    const ro = new ResizeObserver(() => setHeight(current.offsetHeight));
+    ro.observe(current);
+    return () => ro.disconnect();
+  }, [current]);
+
+  const [lead, ending] = sentences[index];
+  const words = [
+    ...lead.split(" ").map((w) => ({ w, accent: false })),
+    ...ending.split(" ").map((w) => ({ w, accent: true })),
+  ];
+  const start = cycled ? 0.12 : delay;
 
   return (
-    <span ref={ref} className={"relative inline-grid align-top " + className}>
-      {phrases.map((p) => (
-        <span key={p} aria-hidden className="invisible col-start-1 row-start-1 pr-[0.08em]">
-          {p}
+    <h1 ref={ref} className={className} aria-label={sentences[0].join(" ")}>
+      <motion.span
+        aria-hidden
+        className="block"
+        initial={false}
+        animate={{ height: height ?? "auto" }}
+        transition={{ duration: 0.7, ease: EASE }}
+      >
+        <span className="grid">
+          <AnimatePresence initial>
+            <motion.span
+              key={index}
+              ref={(n: HTMLElement | null) => {
+                if (n) setCurrent(n);
+              }}
+              className="col-start-1 row-start-1 self-start"
+            >
+              {words.map(({ w, accent }, i) => (
+                <Fragment key={i}>
+                  <motion.span
+                    className={
+                      "inline-block will-change-[filter,transform,opacity] " +
+                      (accent ? "gold-text pr-[0.08em] font-serif font-normal italic tracking-normal" : "")
+                    }
+                    initial={reduce ? false : { opacity: 0, filter: "blur(14px)", y: "0.2em" }}
+                    animate={{
+                      opacity: 1,
+                      filter: "blur(0px)",
+                      y: "0em",
+                      transition: { duration: 0.75, ease: EASE, delay: start + i * 0.05 },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      filter: "blur(14px)",
+                      y: "-0.2em",
+                      transition: { duration: 0.45, ease: [0.4, 0, 1, 1], delay: i * 0.03 },
+                    }}
+                  >
+                    {w}
+                  </motion.span>
+                  {i < words.length - 1 ? " " : null}
+                </Fragment>
+              ))}
+            </motion.span>
+          </AnimatePresence>
         </span>
-      ))}
-      <AnimatePresence initial>
-        <motion.span key={index} className="col-start-1 row-start-1" aria-hidden>
-          {words.map((w, i) => (
-            <Fragment key={i}>
-              <motion.span
-                className="gold-text inline-block pr-[0.08em] will-change-[filter,transform,opacity]"
-                initial={reduce ? false : { opacity: 0, filter: "blur(14px)", y: "0.22em", scale: 0.96 }}
-                animate={{
-                  opacity: 1,
-                  filter: "blur(0px)",
-                  y: "0em",
-                  scale: 1,
-                  transition: { duration: 0.7, ease: EASE, delay: enterDelay + i * 0.07 },
-                }}
-                exit={{
-                  opacity: 0,
-                  filter: "blur(14px)",
-                  y: "-0.22em",
-                  scale: 1.03,
-                  transition: { duration: 0.45, ease: [0.4, 0, 1, 1], delay: i * 0.04 },
-                }}
-              >
-                {w}
-              </motion.span>
-              {i < words.length - 1 ? " " : null}
-            </Fragment>
-          ))}
-        </motion.span>
-      </AnimatePresence>
-    </span>
+      </motion.span>
+    </h1>
   );
 }
