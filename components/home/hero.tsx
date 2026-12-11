@@ -72,9 +72,9 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
             className="mt-7 max-w-[540px] text-[17px] leading-relaxed text-mist sm:text-[18.5px]"
           >
-            Michael Jackson and Elvis tribute artists, Santa, Spider-Man, clowns, jugglers, face painters, balloon
-            artists and on-camera actors — real performers for parties, holidays and corporate events, booked with
-            one call.
+            We match your event with the right performer, handle every detail from first call to final bow, and
+            deliver the moment your guests remember — at birthdays, holiday parties and corporate events from Maine
+            to Florida.
           </motion.p>
 
           {/* Quick finder */}
