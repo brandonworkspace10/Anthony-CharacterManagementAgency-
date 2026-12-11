@@ -2,51 +2,45 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { actsFor, occasions } from "@/lib/acts";
 import { Container, Eyebrow } from "../ui";
 import { Reveal, SplitHeading } from "../motion";
 
 export function Occasions() {
-  const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
-  useLayoutEffect(() => {
-    const measure = () => {
-      if (!track.current) return;
-      // Scroll-driven sideways motion only for a large screen with a mouse/trackpad. Phones and
-      // tablets (any touch-first device, even wide ones) get a normal left/right swipe instead.
-      const desktop = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
-      const d = track.current.scrollWidth - window.innerWidth + 64;
-      setDistance(desktop ? Math.max(0, d) : 0);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (track.current) ro.observe(track.current);
-    window.addEventListener("resize", measure);
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    mq.addEventListener("change", measure);
-    return () => {
-      ro.disconnect();
-      mq.removeEventListener("change", measure);
-      window.removeEventListener("resize", measure);
-    };
+  const sync = useCallback(() => {
+    const t = track.current;
+    if (!t) return;
+    const max = t.scrollWidth - t.clientWidth;
+    setProgress(max > 0 ? t.scrollLeft / max : 0);
+    setAtStart(t.scrollLeft <= 4);
+    setAtEnd(t.scrollLeft >= max - 4);
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0.05, 0.95], [0, -distance]);
-  const bar = useTransform(scrollYProgress, [0.05, 0.95], ["0%", "100%"]);
+  useEffect(() => {
+    sync();
+    const ro = new ResizeObserver(sync);
+    if (track.current) ro.observe(track.current);
+    return () => ro.disconnect();
+  }, [sync]);
+
+  /** Moves the row by one card (plus the gap) in either direction. */
+  const step = (dir: 1 | -1) => {
+    const t = track.current;
+    const card = t?.firstElementChild as HTMLElement | null;
+    if (!t || !card) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    t.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: reduce ? "auto" : "smooth" });
+  };
 
   return (
-    <section
-      id="occasions"
-      ref={section}
-      className="relative bg-cream text-ink"
-      style={{ height: distance ? `calc(100vh + ${distance}px)` : undefined }}
-    >
-      <div className={distance ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-10" : "py-24"}>
+    <section id="occasions" className="relative bg-cream py-24 text-ink sm:py-28">
+      <div>
         <Container>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -58,25 +52,24 @@ export function Occasions() {
                 className="mt-5 max-w-4xl font-display text-[clamp(36px,4.4vw,62px)] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance"
               />
             </div>
-            <Reveal delay={0.1}>
-              <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/65">
+            <Reveal delay={0.1} className="flex flex-col gap-6 lg:items-end">
+              <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/65 lg:text-right">
                 Tell us the occasion and how many characters you need. We&apos;ll provide every performer — and
                 handle the rest.
               </p>
+              <div className="flex gap-3" role="group" aria-label="Browse occasions">
+                <ArrowButton dir={-1} disabled={atStart} onClick={() => step(-1)} />
+                <ArrowButton dir={1} disabled={atEnd} onClick={() => step(1)} />
+              </div>
             </Reveal>
           </div>
         </Container>
 
         <div className="mt-10">
-          <motion.div
+          <div
             ref={track}
-            style={{ x: distance ? x : 0 }}
-            className={
-              "flex gap-5 " +
-              (distance
-                ? "w-max pl-[max(2rem,calc((100vw-1320px)/2+2rem))] pr-8"
-                : "snap-x snap-mandatory scroll-px-5 overflow-x-auto overscroll-x-contain px-5 pb-4 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden")
-            }
+            onScroll={sync}
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-4 sm:scroll-px-8 [scrollbar-width:none] sm:px-8 lg:scroll-pl-[max(2rem,calc((100vw-1320px)/2+2rem))] lg:pl-[max(2rem,calc((100vw-1320px)/2+2rem))] lg:pr-8 [&::-webkit-scrollbar]:hidden"
           >
             {occasions.map((o, i) => (
               <Reveal
@@ -123,17 +116,34 @@ export function Occasions() {
                 </article>
               </Reveal>
             ))}
-          </motion.div>
+          </div>
         </div>
 
-        {distance ? (
-          <Container className="mt-8">
-            <div className="h-[2px] w-full overflow-hidden rounded-full bg-ink/10">
-              <motion.div style={{ width: bar }} className="h-full bg-ink" />
-            </div>
-          </Container>
-        ) : null}
+        <Container className="mt-8">
+          <div className="h-[2px] w-full overflow-hidden rounded-full bg-ink/10" aria-hidden>
+            <div
+              className="h-full origin-left bg-ink transition-transform duration-200 ease-out"
+              style={{ transform: `scaleX(${Math.max(0.12, progress)})` }}
+            />
+          </div>
+        </Container>
       </div>
     </section>
+  );
+}
+
+function ArrowButton({ dir, disabled, onClick }: { dir: 1 | -1; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={dir === 1 ? "Next occasions" : "Previous occasions"}
+      className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-white text-ink shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-cream active:scale-95 disabled:pointer-events-none disabled:opacity-35"
+    >
+      <svg viewBox="0 0 20 20" className={"h-5 w-5 " + (dir === -1 ? "rotate-180" : "")} fill="none" aria-hidden>
+        <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
   );
 }
