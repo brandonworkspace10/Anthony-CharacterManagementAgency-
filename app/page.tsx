@@ -3,7 +3,6 @@ import { Ticker } from "@/components/home/ticker";
 import { Spotlight } from "@/components/home/spotlight";
 import { Occasions } from "@/components/home/occasions";
 import { Steps } from "@/components/home/steps";
-import { Why } from "@/components/home/why";
 import { Faq } from "@/components/home/faq";
 import { Cta } from "@/components/cta";
 import { Roster } from "@/components/roster";
@@ -58,7 +57,6 @@ export default function Home() {
       <Spotlight />
       <Occasions />
       <Steps />
-      <Why />
       <Faq />
       <Cta />
     </>
