@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "motion/react";
-import { Fragment, useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode, type ElementType } from "react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -139,18 +139,53 @@ export const staggerChild: Variants = {
 
 export { EASE };
 
+/** Solid colors sampled along the site's gold gradient, so each letter can carry its own. */
+const GOLD_STOPS: [number, [number, number, number]][] = [
+  [0, [255, 227, 163]],
+  [0.45, [245, 185, 66]],
+  [1.2, [232, 54, 79]],
+];
+function goldAt(t: number) {
+  for (let i = 1; i < GOLD_STOPS.length; i++) {
+    const [p1, c1] = GOLD_STOPS[i];
+    const [p0, c0] = GOLD_STOPS[i - 1];
+    if (t <= p1) {
+      const k = (t - p0) / (p1 - p0);
+      return `rgb(${c0.map((v, j) => Math.round(v + (c1[j] - v) * k)).join(",")})`;
+    }
+  }
+  return "rgb(232,54,79)";
+}
+
+const CHAR_STAGGER = 0.028;
+const CHAR_DURATION = 0.95;
+
+type Glyph = { ch: string; color?: string; accent: boolean };
+
+/** Splits a [lead, ending] sentence into words of letters, colouring the ending gold. */
+function toWords([lead, ending]: [string, string]) {
+  const words: Glyph[][] = lead.split(" ").map((w) => [...w].map((ch) => ({ ch, accent: false })));
+  const endWords = ending.split(" ");
+  const total = ending.replaceAll(" ", "").length;
+  let n = 0;
+  for (const w of endWords) {
+    words.push([...w].map((ch) => ({ ch, accent: true, color: goldAt((n++ / Math.max(1, total - 1)) * 0.95) })));
+  }
+  return words;
+}
+
 /**
- * A headline that cycles through whole sentences. Each sentence is a lead
- * (display font) plus an ending (gold italic serif). Outgoing words blur and
- * drift up while the next sentence sharpens in on the same spot, left to right.
- * The block's height glides to fit the current sentence, so there's never a gap
- * under a short line.
+ * A headline that cycles through whole sentences, each a lead (display font)
+ * plus an ending (gold italic serif). Nothing moves: the old and new sentences
+ * sit on the same spot and morph letter by letter, left to right. A gooey
+ * alpha-threshold filter (only on while morphing) makes the blurring letters
+ * melt into each other like liquid instead of simply cross-fading.
  */
 export function MorphHeadline({
   sentences,
   className = "",
   delay = 0,
-  hold = 4800,
+  hold = 6000,
 }: {
   sentences: [lead: string, ending: string][];
   className?: string;
@@ -160,12 +195,24 @@ export function MorphHeadline({
   hold?: number;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
+  const filterId = "morph-goo-" + useId().replaceAll(":", "");
   const inView = useInView(ref);
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [cycled, setCycled] = useState(false);
-  const [current, setCurrent] = useState<HTMLElement | null>(null);
-  const [height, setHeight] = useState<number | null>(null);
+  const [settled, setSettled] = useState(-1);
+  const morphing = !reduce && settled !== index;
+
+  const words = toWords(sentences[index]);
+  const letters = words.reduce((n, w) => n + w.length, 0);
+  const start = cycled ? 0.08 : delay;
+
+  // Keep the goo filter on only while letters are mid-morph; at rest the text renders crisp.
+  useEffect(() => {
+    if (reduce) return;
+    const t = setTimeout(() => setSettled(index), (start + 0.12 + letters * CHAR_STAGGER + CHAR_DURATION + 0.15) * 1000);
+    return () => clearTimeout(t);
+  }, [index, reduce, start, letters]);
 
   useEffect(() => {
     if (reduce || !inView) return;
@@ -176,68 +223,63 @@ export function MorphHeadline({
     return () => clearInterval(id);
   }, [reduce, inView, hold, sentences.length]);
 
-  useEffect(() => {
-    if (!current) return;
-    const ro = new ResizeObserver(() => setHeight(current.offsetHeight));
-    ro.observe(current);
-    return () => ro.disconnect();
-  }, [current]);
-
-  const [lead, ending] = sentences[index];
-  const words = [
-    ...lead.split(" ").map((w) => ({ w, accent: false })),
-    ...ending.split(" ").map((w) => ({ w, accent: true })),
-  ];
-  const start = cycled ? 0.12 : delay;
-
+  let k = 0;
   return (
     <h1 ref={ref} className={className} aria-label={sentences[0].join(" ")}>
-      <motion.span
+      <svg aria-hidden className="absolute h-0 w-0">
+        <filter id={filterId}>
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+          />
+        </filter>
+      </svg>
+      <span
         aria-hidden
-        className="block"
-        initial={false}
-        animate={{ height: height ?? "auto" }}
-        transition={{ duration: 0.7, ease: EASE }}
+        className="grid"
+        style={{ filter: morphing ? `url(#${filterId}) blur(0.5px)` : undefined }}
       >
-        <span className="grid">
-          <AnimatePresence initial>
-            <motion.span
-              key={index}
-              ref={(n: HTMLElement | null) => {
-                if (n) setCurrent(n);
-              }}
-              className="col-start-1 row-start-1 self-start"
-            >
-              {words.map(({ w, accent }, i) => (
-                <Fragment key={i}>
-                  <motion.span
-                    className={
-                      "inline-block will-change-[filter,transform,opacity] " +
-                      (accent ? "gold-text pr-[0.08em] font-serif font-normal italic tracking-normal" : "")
-                    }
-                    initial={reduce ? false : { opacity: 0, filter: "blur(14px)", y: "0.2em" }}
-                    animate={{
-                      opacity: 1,
-                      filter: "blur(0px)",
-                      y: "0em",
-                      transition: { duration: 0.75, ease: EASE, delay: start + i * 0.05 },
-                    }}
-                    exit={{
-                      opacity: 0,
-                      filter: "blur(14px)",
-                      y: "-0.2em",
-                      transition: { duration: 0.45, ease: [0.4, 0, 1, 1], delay: i * 0.03 },
-                    }}
-                  >
-                    {w}
-                  </motion.span>
-                  {i < words.length - 1 ? " " : null}
-                </Fragment>
-              ))}
-            </motion.span>
-          </AnimatePresence>
-        </span>
-      </motion.span>
+        <AnimatePresence initial>
+          <span key={index} className="col-start-1 row-start-1 self-start">
+            {words.map((word, wi) => (
+              <Fragment key={wi}>
+                <span
+                  className={
+                    "inline-block whitespace-nowrap " +
+                    (word[0]?.accent ? "pr-[0.08em] font-serif font-normal italic tracking-normal" : "")
+                  }
+                >
+                  {word.map((g) => {
+                    const i = k++;
+                    return (
+                      <motion.span
+                        key={i}
+                        className="inline-block"
+                        style={g.color ? { color: g.color } : undefined}
+                        initial={reduce ? false : { opacity: 0, filter: "blur(14px)" }}
+                        animate={{
+                          opacity: 1,
+                          filter: "blur(0px)",
+                          transition: { duration: CHAR_DURATION, ease: "easeInOut", delay: start + 0.12 + i * CHAR_STAGGER },
+                        }}
+                        exit={{
+                          opacity: 0,
+                          filter: "blur(14px)",
+                          transition: { duration: CHAR_DURATION, ease: "easeInOut", delay: i * CHAR_STAGGER },
+                        }}
+                      >
+                        {g.ch}
+                      </motion.span>
+                    );
+                  })}
+                </span>
+                {wi < words.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </span>
+        </AnimatePresence>
+      </span>
     </h1>
   );
 }
