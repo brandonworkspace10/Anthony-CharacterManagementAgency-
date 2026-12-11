@@ -157,16 +157,17 @@ function goldAt(t: number) {
   return "rgb(232,54,79)";
 }
 
-/** Seconds each letter takes to morph, and the delay between neighbouring letters. */
-const CHAR_DURATION = 0.85;
-const CHAR_STAGGER = 0.026;
+/** Seconds one sentence takes to morph into the next. */
+const MORPH_DURATION = 1.1;
+/** Peak blur in px — kept low so the morph reads sharp, the threshold supplies the melt. */
+const MORPH_MAX_BLUR = 6;
 
 /**
- * Gooey-text curve: blur is huge only at the very start/end of a letter's
- * morph and falls to 0 fast, so letters read sharp for most of it. Paired with
- * a hard alpha threshold, the blur shows up as liquid edges, not haze.
+ * Gooey-text curve: blur only spikes at the very start/end of the morph and
+ * falls to 0 fast, so the text reads sharp for most of it. Paired with a hard
+ * alpha threshold, the little blur there is shows up as liquid edges, not haze.
  */
-function paintGlyph(el: HTMLElement, f: number) {
+function paintLayer(el: HTMLElement, f: number) {
   if (f >= 1) {
     el.style.opacity = "1";
     el.style.filter = "";
@@ -175,7 +176,7 @@ function paintGlyph(el: HTMLElement, f: number) {
     el.style.filter = "";
   } else {
     el.style.opacity = String(Math.pow(f, 0.4));
-    el.style.filter = `blur(${Math.min(6 / f - 6, 24).toFixed(2)}px)`;
+    el.style.filter = `blur(${Math.min(2 / f - 2, MORPH_MAX_BLUR).toFixed(2)}px)`;
   }
 }
 
@@ -196,8 +197,7 @@ function toWords([lead, ending]: [string, string]) {
 /**
  * A headline that cycles through whole sentences, each a lead (display font)
  * plus an ending (gold italic serif). Nothing moves: two layers share one spot
- * and every letter melts into the next sentence's letter, sweeping left to
- * right. Driven by one rAF loop (no per-letter animation objects); the threshold
+ * and the whole sentence melts into the next at once. Driven by one rAF loop; the threshold
  * filter is only applied mid-morph so resting text stays crisp. Pauses off
  * screen, cleans up after itself, and stays static for reduced motion.
  */
@@ -234,12 +234,9 @@ export function MorphHeadline({
     const grid = gridRef.current;
     const L = layerEls.current;
     if (!grid || !L[0] || !L[1]) return;
-    const glyphs = (el: HTMLElement) => Array.from(el.querySelectorAll<HTMLElement>("[data-g]"));
-
     if (reduce) {
       s.intro = true;
-      L[s.active]!.style.opacity = "1";
-      glyphs(L[s.active]!).forEach((g) => paintGlyph(g, 1));
+      paintLayer(L[s.active]!, 1);
       return;
     }
     if (!inView) return;
@@ -247,18 +244,14 @@ export function MorphHeadline({
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const morph = (from: HTMLElement | null, to: HTMLElement, settle: () => void, next: () => void) => {
-      const out = from ? glyphs(from) : [];
-      const inc = glyphs(to);
-      inc.forEach((g) => paintGlyph(g, 0));
-      to.style.opacity = "1";
+      paintLayer(to, 0);
       grid.style.filter = `url(#${filterId}) blur(0.35px)`;
-      const n = Math.max(out.length, inc.length);
       const t0 = performance.now();
 
       s.finish = () => {
         cancelAnimationFrame(s.raf);
-        inc.forEach((g) => paintGlyph(g, 1));
-        if (from) from.style.opacity = "0";
+        paintLayer(to, 1);
+        if (from) paintLayer(from, 0);
         grid.style.filter = "";
         s.finish = null;
         settle();
@@ -266,12 +259,12 @@ export function MorphHeadline({
 
       const frame = (now: number) => {
         const t = (now - t0) / 1000;
-        for (let i = 0; i < n; i++) {
-          const f = Math.min(1, Math.max(0, (t - i * CHAR_STAGGER) / CHAR_DURATION));
-          if (inc[i]) paintGlyph(inc[i], f);
-          if (out[i]) paintGlyph(out[i], 1 - f);
-        }
-        if (t >= CHAR_DURATION + CHAR_STAGGER * (n - 1)) {
+        // Ease in-out so the melt starts and lands gently.
+        const x = Math.min(1, t / MORPH_DURATION);
+        const f = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        paintLayer(to, f);
+        if (from) paintLayer(from, 1 - f);
+        if (x >= 1) {
           s.finish?.();
           next();
         } else {
@@ -345,7 +338,7 @@ export function MorphHeadline({
                   }
                 >
                   {word.map((g, ci) => (
-                    <span key={ci} data-g className="inline-block" style={g.color ? { color: g.color } : undefined}>
+                    <span key={ci} className="inline-block" style={g.color ? { color: g.color } : undefined}>
                       {g.ch}
                     </span>
                   ))}
