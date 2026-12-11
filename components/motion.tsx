@@ -1,0 +1,140 @@
+"use client";
+
+import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
+import { Fragment, useRef, type ReactNode, type ElementType } from "react";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/** Fades + lifts children into view once. */
+export function Reveal({
+  children,
+  delay = 0,
+  y = 28,
+  className,
+  as = "div",
+}: {
+  children: ReactNode;
+  delay?: number;
+  y?: number;
+  className?: string;
+  as?: "div" | "li" | "section" | "p" | "span";
+}) {
+  const reduce = useReducedMotion();
+  const M = motion[as];
+  return (
+    <M
+      className={className}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      transition={{ duration: 0.9, delay, ease: EASE }}
+    >
+      {children}
+    </M>
+  );
+}
+
+/**
+ * Headline that reveals word-by-word from behind a mask.
+ * Segments wrapped in *asterisks* render in the italic serif accent.
+ */
+export function SplitHeading({
+  text,
+  as = "h2",
+  className,
+  stagger = 0.06,
+  delay = 0,
+  immediate = false,
+}: {
+  text: string;
+  as?: ElementType;
+  className?: string;
+  stagger?: number;
+  delay?: number;
+  immediate?: boolean;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const reduce = useReducedMotion();
+  const Tag = as;
+
+  const tokens: { word: string; accent: boolean }[] = [];
+  text.split(/(\*[^*]+\*)/g).forEach((chunk) => {
+    const accent = chunk.startsWith("*") && chunk.endsWith("*");
+    const clean = accent ? chunk.slice(1, -1) : chunk;
+    clean
+      .split(" ")
+      .filter(Boolean)
+      .forEach((word) => tokens.push({ word, accent }));
+  });
+
+  const show = immediate || inView;
+
+  return (
+    <Tag ref={ref} className={className} aria-label={text.replaceAll("*", "")}>
+      <span aria-hidden>
+        {tokens.map((t, i) => (
+          <Fragment key={i}>
+          <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom">
+            <motion.span
+              initial={reduce ? false : { y: "110%", rotate: 3 }}
+              animate={show ? { y: "0%", rotate: 0 } : undefined}
+              transition={{ duration: 1.05, ease: EASE, delay: delay + i * stagger }}
+              className={
+                "inline-block origin-bottom-left will-change-transform " +
+                (t.accent ? "font-serif italic font-normal tracking-normal gold-text pr-[0.08em]" : "")
+              }
+            >
+              {t.word}
+            </motion.span>
+          </span>
+          {i < tokens.length - 1 ? " " : null}
+          </Fragment>
+        ))}
+      </span>
+    </Tag>
+  );
+}
+
+/** Wipes an image in with a clip-path and settles its scale. */
+export function ImageReveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={"overflow-hidden " + (className ?? "")}
+      initial={reduce ? { opacity: 0 } : { clipPath: "inset(18% 18% 18% 18% round 28px)", opacity: 0 }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 28px)", opacity: 1 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 1.3, delay, ease: EASE }}
+    >
+      <motion.div
+        className="h-full w-full"
+        initial={reduce ? false : { scale: 1.25 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+        transition={{ duration: 1.6, delay, ease: EASE }}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export const staggerParent: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
+export const staggerChild: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+};
+
+export { EASE };
