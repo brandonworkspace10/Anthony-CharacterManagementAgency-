@@ -16,15 +16,21 @@ export function Occasions() {
   useLayoutEffect(() => {
     const measure = () => {
       if (!track.current) return;
+      // Scroll-driven sideways motion only for a large screen with a mouse/trackpad. Phones and
+      // tablets (any touch-first device, even wide ones) get a normal left/right swipe instead.
+      const desktop = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
       const d = track.current.scrollWidth - window.innerWidth + 64;
-      setDistance(window.innerWidth >= 1024 ? Math.max(0, d) : 0);
+      setDistance(desktop ? Math.max(0, d) : 0);
     };
     measure();
     const ro = new ResizeObserver(measure);
     if (track.current) ro.observe(track.current);
     window.addEventListener("resize", measure);
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    mq.addEventListener("change", measure);
     return () => {
       ro.disconnect();
+      mq.removeEventListener("change", measure);
       window.removeEventListener("resize", measure);
     };
   }, []);
@@ -66,8 +72,10 @@ export function Occasions() {
             ref={track}
             style={{ x: distance ? x : 0 }}
             className={
-              "flex gap-5 px-5 sm:px-8 lg:w-max lg:pl-[max(2rem,calc((100vw-1320px)/2+2rem))] " +
-              (distance ? "" : "snap-x snap-mandatory overflow-x-auto pb-4 [scrollbar-width:none]")
+              "flex gap-5 " +
+              (distance
+                ? "w-max pl-[max(2rem,calc((100vw-1320px)/2+2rem))] pr-8"
+                : "snap-x snap-mandatory scroll-px-5 overflow-x-auto overscroll-x-contain px-5 pb-4 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden")
             }
           >
             {occasions.map((o, i) => (
