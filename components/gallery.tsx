@@ -61,6 +61,7 @@ export function Gallery({ images }: { images: Img[] }) {
             >
               <Image
                 src={im.src}
+                style={{ objectPosition: im.pos }}
                 alt={im.alt}
                 width={im.w}
                 height={im.h}
@@ -109,6 +110,7 @@ export function Gallery({ images }: { images: Img[] }) {
               >
                 <Image
                   src={images[index].src}
+                  style={{ objectPosition: images[index].pos }}
                   alt={images[index].alt}
                   fill
                   sizes="92vw"

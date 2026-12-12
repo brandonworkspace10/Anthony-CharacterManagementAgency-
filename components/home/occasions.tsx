@@ -85,6 +85,7 @@ export function Occasions() {
                   <Link href={`/talent?occasion=${o.id}`} className="relative block aspect-[16/10] overflow-hidden">
                     <Image
                       src={o.image.src}
+                      style={{ objectPosition: o.image.pos }}
                       alt={o.image.alt}
                       fill
                       sizes="420px"

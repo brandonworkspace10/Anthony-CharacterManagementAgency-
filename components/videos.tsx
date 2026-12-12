@@ -8,9 +8,10 @@ import { EASE } from "./motion";
 export function Videos({ videos }: { videos: Video[] }) {
   const tall = videos.filter((v) => v.h >= v.w);
   const wide = videos.filter((v) => v.w > v.h);
-  if (videos.length <= 3) {
-    // e.g. one widescreen + one vertical: share a single row, widescreen spans two columns.
-    return <VideoGrid videos={[...wide, ...tall]} className="sm:grid-cols-3" spanWide />;
+  const cols = wide.length * 2 + tall.length;
+  if (cols <= 4) {
+    // e.g. one widescreen + one or two verticals: share a single row, widescreen spans two columns.
+    return <VideoGrid videos={[...wide, ...tall]} className={cols === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"} spanWide />;
   }
   return (
     <div className="grid gap-3 sm:gap-4">

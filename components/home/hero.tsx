@@ -171,6 +171,7 @@ export function Hero() {
                     >
                       <Image
                         src={im.src}
+                        style={{ objectPosition: im.pos }}
                         alt={i < col.length ? im.alt : ""}
                         aria-hidden={i >= col.length}
                         fill

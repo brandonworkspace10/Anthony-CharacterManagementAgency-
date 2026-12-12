@@ -148,6 +148,7 @@ export function QuoteForm({ initialActs = [] }: { initialActs?: string[] }) {
                         <div className="relative aspect-[4/3]">
                           <Image
                             src={a.card.src}
+                            style={{ objectPosition: a.card.pos }}
                             alt=""
                             fill
                             sizes="(min-width: 768px) 260px, 45vw"

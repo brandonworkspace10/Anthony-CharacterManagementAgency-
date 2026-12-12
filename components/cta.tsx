@@ -9,9 +9,9 @@ import { ButtonLink, Container, PhoneIcon } from "./ui";
 import { Reveal, SplitHeading } from "./motion";
 
 const fan = [
-  img("santa", 2, "Santa Claus with two girls by a fireplace"),
-  img("mj", 13, "Michael Jackson tribute artist"),
-  img("spider", 5, "Spider-Man with a young boy at a party"),
+  img("santa", 1, "Santa Claus with two girls by a fireplace"),
+  img("mj", 3, "Michael Jackson tribute artists"),
+  img("spider", 1, "Spider-Man with a young boy at a party"),
 ];
 
 export function Cta({
@@ -76,7 +76,7 @@ function FanCard({ im, i, progress }: { im: Img; i: number; progress: MotionValu
       style={{ rotate, x, y, zIndex: offset === 0 ? 3 : 1 }}
       className="absolute left-1/2 top-0 aspect-[3/4] w-[58%] -translate-x-1/2 overflow-hidden rounded-[26px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/15"
     >
-      <Image src={im.src} alt="" fill sizes="280px" placeholder="blur" blurDataURL={im.blur} className="object-cover" />
+      <Image src={im.src} style={{ objectPosition: im.pos }} alt="" fill sizes="280px" placeholder="blur" blurDataURL={im.blur} className="object-cover" />
     </motion.div>
   );
 }

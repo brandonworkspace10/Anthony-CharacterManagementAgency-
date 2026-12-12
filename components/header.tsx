@@ -168,6 +168,7 @@ export function Header() {
                         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink-3">
                           <Image
                             src={a.card.src}
+                            style={{ objectPosition: a.card.pos }}
                             alt={a.card.alt}
                             fill
                             sizes="200px"

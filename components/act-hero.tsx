@@ -121,6 +121,7 @@ export function ActHero({ act }: { act: Act }) {
             >
               <Image
                 src={act.hero.src}
+                style={{ objectPosition: act.hero.pos }}
                 alt={act.hero.alt}
                 fill
                 priority

@@ -17,6 +17,7 @@ export function ActCard({ act, priority = false }: { act: Act; priority?: boolea
     >
       <Image
         src={act.card.src}
+        style={{ objectPosition: act.card.pos }}
         alt={act.card.alt}
         fill
         priority={priority}

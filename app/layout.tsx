@@ -73,7 +73,7 @@ const jsonLd = {
   email: site.email,
   description: site.description,
   slogan: site.tagline,
-  image: `${site.url}/media/mj/13.webp`,
+  image: `${site.url}${acts[0].hero.src}`,
   sameAs: site.socials.map((s) => s.href),
   hasOfferCatalog: {
     "@type": "OfferCatalog",

@@ -8,7 +8,7 @@ import { ButtonLink, Container, Eyebrow } from "../ui";
 import { Reveal, SplitHeading } from "../motion";
 
 const mj = getAct("michael-jackson-tribute")!;
-const portrait = img("mj", 19, "Michael Jackson tribute artist in a gold-trimmed military jacket");
+const portrait = img("mj", 7, "Michael Jackson tribute artist dancing with a young guest at a party");
 
 export function Spotlight() {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,6 +26,7 @@ export function Spotlight() {
             <motion.div style={{ y: yImg }} className="absolute -inset-y-[10%] inset-x-0">
               <Image
                 src={portrait.src}
+                style={{ objectPosition: portrait.pos }}
                 alt={portrait.alt}
                 fill
                 sizes="(min-width: 1024px) 540px, 90vw"
@@ -92,8 +93,8 @@ function LoopVideo() {
     <div className="relative overflow-hidden rounded-[22px] bg-ink-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/15">
       <video
         ref={ref}
-        src="/media/video/mj-07.mp4"
-        poster="/media/video/mj-07.jpg"
+        src="/media/video/mj-thriller-dinner.mp4"
+        poster="/media/video/mj-thriller-dinner.jpg"
         muted
         loop
         playsInline
