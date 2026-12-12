@@ -301,7 +301,7 @@ export function actsFor(occasion: OccasionId) {
 
 export const heroWall: Img[][] = [
   [
-    img("mj", 1, "Michael Jackson tribute artist on stage"),
+    img("mj", 12, "Michael Jackson tribute artists with the sequin glove and red Thriller jacket"),
     img("variety", 2, "Child with Spider-Man face paint"),
     img("santa", 1, "Santa with two girls by the fireplace"),
     img("elvis", 1, "Elvis tribute at a birthday party"),
