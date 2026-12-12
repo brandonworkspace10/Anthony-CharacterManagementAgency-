@@ -146,3 +146,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.85);
   cursor: pointer;
 }
+
+/* Hero photo-wall band: registered so the hairlines and fade can glide between headline sizes. */
+@property --t {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 56px;
+}
+@property --b {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: calc(100% - 56px);
+}
+.hero-band[data-band-ready] {
+  transition:
+    --t 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    --b 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
