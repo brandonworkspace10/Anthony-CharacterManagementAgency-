@@ -10,7 +10,7 @@ import { Reveal, SplitHeading } from "./motion";
 
 const fan = [
   img("santa", 1, "Santa Claus with two girls by a fireplace"),
-  img("variety", 3, "Smiling girl with butterfly face paint at a birthday party"),
+  img("mj", 3, "Michael Jackson tribute artists"),
   img("spider", 1, "Spider-Man with a young boy at a party"),
 ];
 
