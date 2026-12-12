@@ -8,7 +8,7 @@ import { ButtonLink, Container, Eyebrow } from "../ui";
 import { Reveal, SplitHeading } from "../motion";
 
 const mj = getAct("michael-jackson-tribute")!;
-const portrait = img("mj", 7, "Michael Jackson tribute artist dancing with a young guest at a party");
+const portrait = img("mj", 13, "Michael Jackson tribute artist in a black sequin jacket and fedora striking a Billie Jean pose");
 
 export function Spotlight() {
   const ref = useRef<HTMLDivElement>(null);
