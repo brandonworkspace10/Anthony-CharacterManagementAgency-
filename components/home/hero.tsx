@@ -17,75 +17,68 @@ const HEADLINES: [string, string][] = [
   ["One call brings the whole cast", "to your door."],
 ];
 
-/** Wall fades out past the hairlines; band edges come from --t / --b, fade length from --f. */
+/**
+ * Wall fades out past the hairlines. Band edges come from --t / --b (wall coordinates), fade length
+ * from --f; on desktop the photo layer overhangs the wall by --o so the fade never hits an edge.
+ */
 const BAND_MASK = `linear-gradient(to bottom,
-  transparent calc(var(--t) - var(--f)),
-  rgb(0 0 0 / 0.1) calc(var(--t) - var(--f) * 0.62),
-  rgb(0 0 0 / 0.42) calc(var(--t) - var(--f) * 0.28),
-  #000 var(--t), #000 var(--b),
-  rgb(0 0 0 / 0.42) calc(var(--b) + var(--f) * 0.28),
-  rgb(0 0 0 / 0.1) calc(var(--b) + var(--f) * 0.62),
-  transparent calc(var(--b) + var(--f)))`;
+  transparent calc(var(--t) + var(--o) - var(--f)),
+  rgb(0 0 0 / 0.1) calc(var(--t) + var(--o) - var(--f) * 0.62),
+  rgb(0 0 0 / 0.42) calc(var(--t) + var(--o) - var(--f) * 0.28),
+  #000 calc(var(--t) + var(--o)), #000 calc(var(--b) + var(--o)),
+  rgb(0 0 0 / 0.42) calc(var(--b) + var(--o) + var(--f) * 0.28),
+  rgb(0 0 0 / 0.1) calc(var(--b) + var(--o) + var(--f) * 0.62),
+  transparent calc(var(--b) + var(--o) + var(--f)))`;
 
 /**
- * On desktop, pins the wall's hairlines to the headline on screen: top line at the top of the first
- * line's letters, bottom line on the last line's baseline. Positions are written as CSS variables on
- * the wall; when a morph lands on a sentence with a different line count, the band glides to match.
+ * On desktop, pins the wall's hairlines to the hero copy: top line at the top of the letters in
+ * "Holiday & 2027 dates", bottom line on the baseline of "Browse all talent". Positions are written as
+ * CSS variables on the wall; when the headline morphs to a different line count, the band glides.
  */
-function useHeadlineBand() {
-  const headRef = useRef<HTMLDivElement>(null);
+function useHeroBand() {
+  const copyRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const head = headRef.current;
+    const copy = copyRef.current;
     const wall = wallRef.current;
-    if (!head || !wall) return;
+    if (!copy || !wall) return;
     const ctx = document.createElement("canvas").getContext("2d");
     const mq = window.matchMedia("(min-width: 1024px)");
 
-    // Baseline (and letter top) of one glyph, from its laid-out box plus the font's own metrics.
-    const glyph = (el: Element, sample: string) => {
+    // Layout position inside the copy column. Offsets ignore transforms, so the copy's slide-up
+    // entrance animation can't throw the measurement off.
+    const layoutTop = (el: HTMLElement) => {
+      let y = 0;
+      for (let n: HTMLElement | null = el; n && n !== copy; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+      return y;
+    };
+
+    // Baseline (and letter top) of a run of text, from its laid-out box plus the font's own metrics.
+    const glyph = (el: HTMLElement, sample: string) => {
       const cs = getComputedStyle(el);
       ctx!.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       const m = ctx!.measureText(sample);
-      const r = el.getBoundingClientRect();
+      const top = copy.getBoundingClientRect().top + layoutTop(el);
       const baseline =
-        r.top +
-        (r.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 +
-        m.fontBoundingBoxAscent;
+        top + (el.offsetHeight - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
       return { baseline, top: baseline - m.actualBoundingBoxAscent };
     };
 
     const measure = () => {
       raf = 0;
-      if (!mq.matches || !ctx) {
+      const first = copy.querySelector<HTMLElement>("[data-band-top]");
+      const last = copy.querySelector<HTMLElement>("[data-band-bottom]");
+      if (!mq.matches || !ctx || !first || !last) {
         wall.style.removeProperty("--t");
         wall.style.removeProperty("--b");
         return;
       }
-      // The sentence on screen: whichever morph layer is more opaque.
-      const layers = [
-        ...head.querySelectorAll<HTMLElement>("h1 > .grid > span"),
-      ];
-      const shown = layers.reduce<HTMLElement | null>(
-        (best, l) =>
-          !best ||
-          Number(l.style.opacity || 0) > Number(best.style.opacity || 0)
-            ? l
-            : best,
-        null,
-      );
-      const words = shown?.querySelectorAll(":scope > span");
-      const first = words?.[0]?.firstElementChild;
-      const last = words?.[words.length - 1]?.lastElementChild;
-      if (!first || !last) return;
       const w = wall.getBoundingClientRect();
-      const t = `${(glyph(first, "Bdhkl").top - w.top).toFixed(1)}px`;
+      const t = `${(glyph(first, "Hdl").top - w.top).toFixed(1)}px`;
       const b = `${(glyph(last, "x").baseline - w.top).toFixed(1)}px`;
-      if (wall.style.getPropertyValue("--t") !== t)
-        wall.style.setProperty("--t", t);
-      if (wall.style.getPropertyValue("--b") !== b)
-        wall.style.setProperty("--b", b);
+      if (wall.style.getPropertyValue("--t") !== t) wall.style.setProperty("--t", t);
+      if (wall.style.getPropertyValue("--b") !== b) wall.style.setProperty("--b", b);
     };
 
     let raf = 0;
@@ -94,34 +87,27 @@ function useHeadlineBand() {
     };
     measure();
     // Turn on gliding only after the first placement, so the lines don't slide in on page load.
-    const ready = requestAnimationFrame(() =>
-      wall.setAttribute("data-band-ready", ""),
-    );
+    const ready = requestAnimationFrame(() => wall.setAttribute("data-band-ready", ""));
+    // The copy column changes height when the headline morphs to a sentence with more or fewer lines.
     const ro = new ResizeObserver(schedule);
-    ro.observe(head);
+    ro.observe(copy);
     ro.observe(wall);
-    // Morphs swap which layer is visible by changing its inline opacity.
-    const mo = new MutationObserver(schedule);
-    head
-      .querySelectorAll("h1 > .grid > span")
-      .forEach((l) => mo.observe(l, { attributeFilter: ["style"] }));
     mq.addEventListener("change", schedule);
     document.fonts?.ready.then(schedule);
     return () => {
       cancelAnimationFrame(raf);
       cancelAnimationFrame(ready);
       ro.disconnect();
-      mo.disconnect();
       mq.removeEventListener("change", schedule);
     };
   }, []);
 
-  return { headRef, wallRef };
+  return { copyRef, wallRef };
 }
 
 export function Hero() {
   const router = useRouter();
-  const { headRef, wallRef } = useHeadlineBand();
+  const { copyRef, wallRef } = useHeroBand();
   const [occasion, setOccasion] = useState("birthdays");
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -155,7 +141,7 @@ export function Hero() {
       </div>
 
       <Container className="grid min-h-[calc(100svh-76px)] items-center gap-12 pb-16 pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-10 lg:pt-0">
-        <div className="relative z-10">
+        <div ref={copyRef} className="relative z-10">
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -165,15 +151,13 @@ export function Hero() {
             <span className="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink">
               Now booking
             </span>
-            Holiday &amp; 2027 dates
+            <span data-band-top>Holiday &amp; 2027 dates</span>
           </motion.p>
 
-          <div ref={headRef} className="mt-7">
-            <MorphHeadline
-              sentences={HEADLINES}
-              className="font-display text-[clamp(44px,7.4vw,104px)] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance"
-            />
-          </div>
+          <MorphHeadline
+            sentences={HEADLINES}
+            className="mt-7 font-display text-[clamp(44px,7.4vw,104px)] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance"
+          />
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
@@ -181,9 +165,8 @@ export function Hero() {
             transition={{ duration: 0.54, delay: 0.38, ease: EASE }}
             className="mt-7 max-w-[540px] text-[17px] leading-relaxed text-mist sm:text-[18.5px]"
           >
-            Need one character or a whole cast? Just call — we&apos;ll provide
-            as many performers as your event needs and handle every detail from
-            first call to final bow.
+            Need one character or a whole cast? Just call — we&apos;ll provide as many performers as your event needs
+            and handle every detail from first call to final bow.
           </motion.p>
 
           {/* Quick finder */}
@@ -209,11 +192,7 @@ export function Hero() {
                   className="w-full cursor-pointer appearance-none bg-transparent pr-7 text-[16px] font-semibold text-cream outline-none"
                 >
                   {occasions.map((o) => (
-                    <option
-                      key={o.id}
-                      value={o.id}
-                      className="bg-ink text-cream"
-                    >
+                    <option key={o.id} value={o.id} className="bg-ink text-cream">
                       {o.phrase}
                     </option>
                   ))}
@@ -226,11 +205,7 @@ export function Hero() {
                   strokeWidth="1.8"
                   aria-hidden
                 >
-                  <path
-                    d="M3 4.5l3 3 3-3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  <path d="M3 4.5l3 3 3-3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
             </label>
@@ -262,7 +237,7 @@ export function Hero() {
               variant="ghost"
               className="!px-0 !py-0 !border-0 hover:!bg-transparent text-mist hover:text-cream"
             >
-              Browse all talent
+              <span data-band-bottom>Browse all talent</span>
             </ButtonLink>
           </motion.div>
         </div>
@@ -270,24 +245,21 @@ export function Hero() {
         {/* Photo wall: framed by two hairlines, fading out beyond them */}
         <div
           ref={wallRef}
-          className="hero-band relative h-[460px] [--b:calc(100%-56px)] [--f:44px] [--t:56px] sm:h-[560px] lg:h-[calc(100svh-120px)] lg:max-h-[820px] lg:[--f:84px]"
+          className="hero-band relative h-[460px] [--b:calc(100%-56px)] [--f:44px] [--o:0px] [--t:56px] sm:h-[560px] lg:h-auto lg:self-stretch lg:[--f:84px] lg:[--o:84px]"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.96, delay: 0.15, ease: EASE }}
             style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 1400 }}
-            className="pause-on-hover relative mx-auto h-full max-w-[400px] lg:max-w-[440px]"
+            className="pause-on-hover absolute inset-x-0 bottom-[calc(var(--o)*-1)] top-[calc(var(--o)*-1)] mx-auto max-w-[400px] lg:max-w-[440px]"
           >
             <div
               className="grid h-full grid-cols-3 gap-2.5 overflow-hidden sm:gap-3"
               style={{ maskImage: BAND_MASK, WebkitMaskImage: BAND_MASK }}
             >
               {heroWall.map((col, ci) => (
-                <div
-                  key={ci}
-                  className={"relative " + (ci === 1 ? "-mt-16" : "")}
-                >
+                <div key={ci} className={"relative " + (ci === 1 ? "-mt-16" : "")}>
                   <div
                     className="animate-marquee-y flex flex-col gap-2.5 will-change-transform sm:gap-3"
                     style={{
@@ -295,7 +267,7 @@ export function Hero() {
                       animationDirection: ci === 1 ? "reverse" : "normal",
                     }}
                   >
-                    {[...col, ...col].map((im, i) => (
+                    {[...col, ...col, ...col, ...col].map((im, i) => (
                       <div
                         key={i}
                         className="relative aspect-[3/4] overflow-hidden rounded-[16px] bg-ink-3 ring-1 ring-white/10"
