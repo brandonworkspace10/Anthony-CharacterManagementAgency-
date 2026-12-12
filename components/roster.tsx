@@ -81,7 +81,7 @@ export function Roster({ initial = "all", syncUrl = false }: { initial?: Filter;
               exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.15 } }}
               transition={{ duration: 0.4, delay: i * 0.03, ease: EASE }}
             >
-              <ActCard act={a} priority={i < 3} />
+              <ActCard act={a} image={a.cover} priority={i < 3} />
             </motion.li>
           ))}
         </AnimatePresence>

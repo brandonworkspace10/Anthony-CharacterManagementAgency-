@@ -101,6 +101,8 @@ export type Act = {
   formats: string[];
   occasions: OccasionId[];
   card: Img;
+  /** Front-page cover art from the original site, shown on the roster cards. */
+  cover: Img;
   hero: Img;
   gallery: Img[];
   videos: Video[];
@@ -129,6 +131,7 @@ export const acts: Act[] = [
     formats: ["Featured stage show", "Surprise entrance", "Dance-party set", "Meet & greet + photos"],
     occasions: ["corporate", "milestones", "birthdays", "festivals"],
     card: img("mj", 3, "Two Michael Jackson tribute artists in Thriller and military jackets"),
+    cover: img("roster", 1, "Michael Jackson tribute cover art: performer in a white suit and fedora on a moonlit street"),
     hero: img("mj", 1, "Michael Jackson tribute artist on stage in a crystal jacket under blue lights"),
     gallery: gallery("mj", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "Michael Jackson tribute performer"),
     videos: [
@@ -160,6 +163,7 @@ export const acts: Act[] = [
     formats: ["Live tribute show", "Birthday serenade", "Wedding & anniversary set", "Themed party appearance"],
     occasions: ["milestones", "corporate", "festivals"],
     card: img("elvis", 1, "Elvis tribute artist in a white jumpsuit singing at a birthday party"),
+    cover: img("roster", 2, "Elvis tribute cover art: performer in a jeweled white jumpsuit on stage"),
     hero: img("elvis", 3, "Elvis tribute artist in a fringed white jumpsuit and gold shades"),
     gallery: gallery("elvis", [1, 2, 3], "Elvis tribute performer"),
     videos: [
@@ -190,6 +194,7 @@ export const acts: Act[] = [
     formats: ["Home visit", "Holiday party appearance", "Photo session", "Tree lighting & parade"],
     occasions: ["holiday", "corporate", "schools", "festivals"],
     card: img("santa", 1, "Santa Claus with two girls in holiday dresses by a fireplace"),
+    cover: img("roster", 3, "Santa Claus cover art: Santa greeting children at a holiday party"),
     hero: img("santa", 3, "Santa Claus sharing a holiday card with a young girl"),
     gallery: gallery("santa", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "Santa Claus performer"),
     videos: [],
@@ -217,6 +222,7 @@ export const acts: Act[] = [
     formats: ["Birthday party appearance", "Photo meet & greet", "Daycare & school visit", "Community event walk-around"],
     occasions: ["birthdays", "schools", "festivals"],
     card: img("spider", 1, "Spider-Man crouching with the birthday boy at a backyard party"),
+    cover: img("roster", 4, "Spider-Man cover art: Spider-Man swinging between city skyscrapers"),
     hero: img("spider", 5, "Spider-Man standing tall in full costume"),
     gallery: gallery("spider", [1, 2, 3, 4, 5, 6, 7, 8, 9], "Spider-Man party performer"),
     videos: [],
@@ -244,6 +250,7 @@ export const acts: Act[] = [
     formats: ["Clown show", "Juggling & unicycle show", "Face painting", "Balloon twisting", "Balloon décor"],
     occasions: ["birthdays", "schools", "festivals", "corporate"],
     card: img("variety", 1, "Two clowns in colorful costumes with balloon swords"),
+    cover: img("roster", 5, "Party entertainers cover art: face painting, juggling and balloon art at an outdoor party"),
     hero: img("variety", 2, "Smiling boy with a Spider-Man face painting"),
     gallery: gallery(
       "variety",
@@ -282,6 +289,7 @@ export const acts: Act[] = [
     formats: ["Film & video roles", "Commercial & content shoots", "Staged pranks", "Event characters"],
     occasions: ["productions", "corporate", "milestones"],
     card: img("actors", 5, "Actor performing on a rooftop film set at night"),
+    cover: img("roster", 6, "Actors and pranksters cover art: a prankster signaling to keep quiet"),
     hero: img("actors", 2, "Actor on set beside a film camera and SUV"),
     gallery: gallery("actors", [7, 3, 2, 4, 5, 11, 6], "Actors and production"),
     videos: [],

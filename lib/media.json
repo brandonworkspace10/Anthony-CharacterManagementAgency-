@@ -747,5 +747,49 @@
    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQAgCdASoQAAoAA4BaJbACdAYt9OEXGccXXwAA4nC18k+Y3vdDZluTYueaGpyS7JcITfT1sHIjqQ/jbEvdS4Qyvm016J7pc0kXFJsQJe+cPzTMNM2Valgp4mdtqcMFBu56l+SkgZMO3GY9PDBmm/l9/Q3vYbqNw0J//ARejMhvfwI1h39QAAAA",
    "pos": "50% 50%"
   }
+ ],
+ "roster": [
+  {
+   "src": "/media/roster/01-637471a5.webp",
+   "w": 749,
+   "h": 936,
+   "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAQCdASoNABAAA4BaJQBOgBoDt2AA/t2QI0gqESbn4Z3hmBU/aLxqJn0f2WnJHxSuA7Ax0fE2M8fQZ3+dy8UeaJ276eq+jfAsApnoLK+B8laDx2rtn1D42NthfPbqTr3GleI4x9SXAprzAAA=",
+   "pos": "50% 30%"
+  },
+  {
+   "src": "/media/roster/02-b1ecf44e.webp",
+   "w": 813,
+   "h": 1016,
+   "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwAgCdASoNABAAA4BaJagCdAYuluFemFDtW4fwAP70t5ryW1FtOJs0vES75Fl8SmY+t9I9yf1St/41EUOF/he2UbMK+fKXPVqDvRcTitYtSF4zFTRdnHiTu/FqLcPqROGDT5vmZxtdDpSsmSsJ0yXNAOFljyDhX0ivOd1s5kAAAA==",
+   "pos": "50% 30%"
+  },
+  {
+   "src": "/media/roster/03-ec34fd55.webp",
+   "w": 920,
+   "h": 1150,
+   "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwAgCdASoNABAAA4BaJbACdAYulqb2r865afHAAP7aesAzotWn3RLFanbo4ewrApSmmpmVTApPy8Z4bQgMms4nWKsQN0G+H+xpjdAY/1Bwi5gO4AF3rEaAvkzNioFDztupDY1+n/60YMeM+479RN2H5Ji/NcFBZvQtBAAA",
+   "pos": "50% 30%"
+  },
+  {
+   "src": "/media/roster/04-03450485.webp",
+   "w": 1070,
+   "h": 1338,
+   "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoNABAAA4BaJZACdH8AE68KNUHQAAD+8IfRQz9wnbb36YrYuivbTiVhOv3T5EVYqJY0B2bF/TJR0cizkZFz9naRWFLQthX99rZro3UI7lGmIKxZtrbj3GQUnSokz4AA",
+   "pos": "50% 30%"
+  },
+  {
+   "src": "/media/roster/05-ea4459f9.webp",
+   "w": 609,
+   "h": 761,
+   "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwAgCdASoNABAAA4BaJbACdEf/2SQREhgaPL7dJQAA/mZY/rKx8MuzWP7l3RmoUD+u3k59w+l8eIPzerLvJBaaVZQvzA9Aoa7HJQCcD7wZQinXh6oo6fvH+mbeRuUEhqSv7H+ta5ofHDeYvojFrpQMiKM8vtmfsP+eMHkjvrkF/vLbLSFi1K/vx81TRKqH3HuJnvAfHj7EAAAA",
+   "pos": "50% 30%"
+  },
+  {
+   "src": "/media/roster/06-a64ebeb4.webp",
+   "w": 460,
+   "h": 575,
+   "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwAgCdASoNABAAA4BaJbACdAYu5jYh+yTcAAD9OxhSiP52LgNnIRNHjFvC1a0cR1VUD6gcVgUwtJyCe2bnCPW3EaTHXnBaSlXzq1SUM2ObRVumHa+zJQ4KkFXA5X14RBZ9j7cYzzpy7e2JzDIbnzc+UCjcvkdoVB7FG2QA",
+   "pos": "50% 30%"
+  }
  ]
 }

@@ -2,9 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { Act } from "@/lib/acts";
+import type { Act, Img } from "@/lib/acts";
 
-export function ActCard({ act, priority = false }: { act: Act; priority?: boolean }) {
+export function ActCard({
+  act,
+  priority = false,
+  image = act.card,
+}: {
+  act: Act;
+  priority?: boolean;
+  /** Defaults to the act's card photo; the roster passes its cover art. */
+  image?: Img;
+}) {
   return (
     <Link
       href={`/talent/${act.slug}`}
@@ -16,14 +25,14 @@ export function ActCard({ act, priority = false }: { act: Act; priority?: boolea
       className="spotlight group relative block aspect-[4/5] overflow-hidden rounded-[28px] bg-ink-3 ring-1 ring-white/10 transition-shadow duration-700 hover:ring-gold/40 hover:shadow-[0_30px_80px_-30px_rgba(245,185,66,0.35)]"
     >
       <Image
-        src={act.card.src}
-        style={{ objectPosition: act.card.pos }}
-        alt={act.card.alt}
+        src={image.src}
+        style={{ objectPosition: image.pos }}
+        alt={image.alt}
         fill
         priority={priority}
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         placeholder="blur"
-        blurDataURL={act.card.blur}
+        blurDataURL={image.blur}
         className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.08]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
