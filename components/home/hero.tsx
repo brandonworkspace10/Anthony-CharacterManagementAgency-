@@ -18,17 +18,20 @@ const HEADLINES: [string, string][] = [
 ];
 
 /**
- * Wall fades out past the hairlines. Band edges come from --t / --b (wall coordinates), fade length
- * from --f; on desktop the photo layer overhangs the wall by --o so the fade never hits an edge.
+ * The photos live strictly between the hairlines: they fade out over --f just inside the band and are
+ * gone exactly at each line. Band edges come from --t / --b in wall coordinates.
  */
 const BAND_MASK = `linear-gradient(to bottom,
-  transparent calc(var(--t) + var(--o) - var(--f)),
-  rgb(0 0 0 / 0.1) calc(var(--t) + var(--o) - var(--f) * 0.62),
-  rgb(0 0 0 / 0.42) calc(var(--t) + var(--o) - var(--f) * 0.28),
-  #000 calc(var(--t) + var(--o)), #000 calc(var(--b) + var(--o)),
-  rgb(0 0 0 / 0.42) calc(var(--b) + var(--o) + var(--f) * 0.28),
-  rgb(0 0 0 / 0.1) calc(var(--b) + var(--o) + var(--f) * 0.62),
-  transparent calc(var(--b) + var(--o) + var(--f)))`;
+  transparent var(--t),
+  rgb(0 0 0 / 0.35) calc(var(--t) + var(--f) * 0.3),
+  rgb(0 0 0 / 0.78) calc(var(--t) + var(--f) * 0.62),
+  #000 calc(var(--t) + var(--f)), #000 calc(var(--b) - var(--f)),
+  rgb(0 0 0 / 0.78) calc(var(--b) - var(--f) * 0.62),
+  rgb(0 0 0 / 0.35) calc(var(--b) - var(--f) * 0.3),
+  transparent var(--b))`;
+
+/** Hairline: as wide as the photo wall, fading only at its very ends. */
+const LINE_BG = "linear-gradient(90deg, transparent, var(--color-gold) 16%, var(--color-gold) 84%, transparent)";
 
 /**
  * On desktop, pins the wall's hairlines to the hero copy: top line at the top of the letters in
@@ -245,14 +248,14 @@ export function Hero() {
         {/* Photo wall: framed by two hairlines, fading out beyond them */}
         <div
           ref={wallRef}
-          className="hero-band relative h-[460px] [--b:calc(100%-56px)] [--f:44px] [--o:0px] [--t:56px] sm:h-[560px] lg:h-auto lg:self-stretch lg:[--f:84px] lg:[--o:84px]"
+          className="hero-band relative h-[460px] [--b:calc(100%-20px)] [--f:36px] [--t:20px] sm:h-[560px] lg:h-auto lg:self-stretch lg:[--f:52px]"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.96, delay: 0.15, ease: EASE }}
             style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 1400 }}
-            className="pause-on-hover absolute inset-x-0 bottom-[calc(var(--o)*-1)] top-[calc(var(--o)*-1)] mx-auto max-w-[400px] lg:max-w-[440px]"
+            className="pause-on-hover absolute inset-0 mx-auto max-w-[400px] lg:max-w-[440px]"
           >
             <div
               className="grid h-full grid-cols-3 gap-2.5 overflow-hidden sm:gap-3"
@@ -298,8 +301,8 @@ export function Hero() {
               initial={{ opacity: 0, scaleX: 0.4 }}
               animate={{ opacity: 1, scaleX: 1 }}
               transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
-              className="pointer-events-none absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
-              style={{ top: i === 0 ? "var(--t)" : "var(--b)" }}
+              className="pointer-events-none absolute inset-x-0 mx-auto h-px max-w-[400px] -translate-y-1/2 opacity-70 lg:max-w-[440px]"
+              style={{ top: i === 0 ? "var(--t)" : "var(--b)", backgroundImage: LINE_BG }}
             />
           ))}
         </div>

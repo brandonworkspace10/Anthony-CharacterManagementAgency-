@@ -151,12 +151,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 @property --t {
   syntax: "<length-percentage>";
   inherits: true;
-  initial-value: 56px;
+  initial-value: 20px;
 }
 @property --b {
   syntax: "<length-percentage>";
   inherits: true;
-  initial-value: calc(100% - 56px);
+  initial-value: calc(100% - 20px);
 }
 .hero-band[data-band-ready] {
   transition:

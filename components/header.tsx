@@ -79,7 +79,7 @@ export function Header() {
                 aria-expanded={mega}
                 aria-controls="mega-menu"
                 aria-haspopup="true"
-                className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[14.5px] font-medium text-cream/80 transition-colors hover:text-cream"
+                className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-cream/80 transition-colors hover:text-cream xl:px-4"
               >
                 Talent
                 <svg
@@ -98,7 +98,7 @@ export function Header() {
                   key={l.href}
                   href={l.href}
                   onMouseEnter={() => setMega(false)}
-                  className="rounded-full px-4 py-2 text-[14.5px] font-medium text-cream/80 transition-colors hover:text-cream"
+                  className="whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-cream/80 transition-colors hover:text-cream xl:px-4"
                 >
                   {l.label}
                 </Link>
@@ -108,13 +108,13 @@ export function Header() {
             <div className="flex items-center gap-3">
               <a
                 href={site.phoneHref}
-                className="hidden items-center gap-2 text-[14.5px] font-medium text-cream/85 transition-colors hover:text-gold md:flex"
+                className="hidden items-center gap-2 whitespace-nowrap text-[14.5px] font-medium text-cream/85 transition-colors hover:text-gold md:flex lg:hidden xl:flex"
               >
                 <PhoneIcon />
                 {site.phone}
               </a>
               <span className="hidden sm:block">
-                <ButtonLink href="/book" className="!px-5 !py-2.5">
+                <ButtonLink href="/book" className="whitespace-nowrap !px-5 !py-2.5">
                   Get a free quote
                 </ButtonLink>
               </span>
