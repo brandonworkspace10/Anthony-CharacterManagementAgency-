@@ -135,7 +135,7 @@ export const acts: Act[] = [
     hero: img("mj", 1, "Michael Jackson tribute artist on stage in a crystal jacket under blue lights"),
     gallery: gallery(
       "mj",
-      [22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+      [22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 23, 24],
       "Michael Jackson tribute performer",
     ),
     videos: [
@@ -143,6 +143,10 @@ export const acts: Act[] = [
       video("mj-red-jacket-crowd", 720, 1280, "Working the room in the red jacket"),
       video("mj-parade-stage", 1280, 720, "Halloween parade main stage"),
       video("mj-performance-montage", 720, 1280, "Moonwalks on every kind of stage"),
+      video("mj-concert-stage", 360, 650, "Concert stage under the lights"),
+      video("mj-man-in-the-mirror", 1280, 704, "Man in the Mirror, live on stage"),
+      video("mj-theater-stage-dance", 1280, 696, "Smooth Criminal and Billie Jean moves on a theater stage"),
+      video("mj-parade-crowd-view", 1280, 720, "Halloween parade, from the crowd"),
     ],
     seoTitle: "Michael Jackson Impersonator for Hire",
     seoDescription:
@@ -188,7 +192,7 @@ export const acts: Act[] = [
     card: img("elvis", 1, "Elvis tribute artist in a white jumpsuit singing at a birthday party"),
     cover: img("roster", 2, "Elvis tribute cover art: performer in a jeweled white jumpsuit on stage"),
     hero: img("elvis", 3, "Elvis tribute artist in a fringed white jumpsuit and gold shades"),
-    gallery: gallery("elvis", [1, 2, 3], "Elvis tribute performer"),
+    gallery: gallery("elvis", [1, 2, 3, 4, 5], "Elvis tribute performer"),
     videos: [
       video("elvis-viva-finale", 854, 480, "Viva Las Vegas finale"),
       video("elvis-living-room", 540, 960, "Live at a living-room party"),
@@ -239,7 +243,7 @@ export const acts: Act[] = [
     hero: img("santa", 3, "Santa Claus sharing a holiday card with a young girl"),
     gallery: gallery(
       "santa",
-      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
       "Santa Claus performer",
     ),
     videos: [video("santa-storefront-promo", 1280, 720, "Santa at a storefront holiday promo")],
@@ -276,13 +280,16 @@ export const acts: Act[] = [
     kicker: "Superhero parties",
     headline: "Your little hero's favorite heroes, live.",
     intro:
-      "Superhero party appearances in movie-quality suits — Spider-Man, the Hulk and more — with performers who know exactly how to make a five-year-old's day.",
+      "Superhero party appearances in movie-quality suits — Spider-Man, Batman, Superman, Wonder Woman, Iron Man, the Hulk and more — with performers who know exactly how to make a five-year-old's day.",
     body: [
       "Our heroes arrive in character and keep the energy high from the first power pose to the last photo. Kids get hero moments, parents get the pictures, and the birthday kid gets the best seat in the house.",
       "Perfect for backyard and pool parties, party venues, daycares and community events. Tell us who your guest of honor is a fan of and we'll match the hero.",
     ],
     highlights: [
-      { title: "Movie-quality suits", text: "Spider-Man in the classic and black suits, the Hulk and more." },
+      {
+        title: "Movie-quality suits",
+        text: "Spider-Man, Batman, Superman, Wonder Woman, Iron Man, the Hulk and more.",
+      },
       { title: "Hero moments", text: "Poses, games and a birthday moment the guest of honor won't forget." },
       { title: "Photo-ready", text: "Plenty of time for pictures with every kid at the party." },
     ],
@@ -296,14 +303,14 @@ export const acts: Act[] = [
     card: img("spider", 1, "Spider-Man crouching with the birthday boy at a backyard party"),
     cover: img("roster", 4, "Superhero cover art: Spider-Man swinging between city skyscrapers"),
     hero: img("spider", 5, "Spider-Man standing tall in full costume"),
-    gallery: gallery("spider", [7, 1, 2, 3, 4, 5, 6, 8, 9], "Superhero party performer"),
+    gallery: gallery("spider", [7, 1, 10, 11, 12, 13, 2, 3, 4, 5, 6, 14, 8, 9], "Superhero party performer"),
     videos: [
       video("superhero-hulk-party", 720, 1280, "The Hulk at a party venue"),
       video("superhero-hulk-street", 720, 900, "The Hulk makes an entrance"),
     ],
-    seoTitle: "Superhero Party Characters — Spider-Man, Hulk & More",
+    seoTitle: "Superhero Party Characters — Spider-Man, Batman & More",
     seoDescription:
-      "Hire superhero party characters like Spider-Man and the Hulk for kids' birthday parties, daycares and community events. Movie-quality suits. Get a free quote.",
+      "Hire superhero party characters — Spider-Man, Batman, Superman, Wonder Woman, Iron Man and the Hulk — for kids' birthday parties and events. Free quote.",
     faqs: [
       {
         q: "How much does it cost to hire a superhero for a kids' party?",
@@ -311,7 +318,7 @@ export const acts: Act[] = [
       },
       {
         q: "Which superheroes can I book?",
-        a: `Spider-Man in the classic red-and-blue and the black suit, and the Hulk. Tell us who your guest of honor is a fan of and we'll let you know which heroes are available for your date.`,
+        a: `Spider-Man (in the classic red-and-blue and the black suit), Batman, Superman, Wonder Woman, Iron Man and the Hulk. Tell us who your guest of honor is a fan of and we'll let you know which heroes are available for your date.`,
       },
       {
         q: "What does a superhero do at a birthday party?",
@@ -345,7 +352,7 @@ export const acts: Act[] = [
     card: img("variety", 1, "Two clowns in colorful costumes with balloon swords"),
     cover: img("roster", 5, "Clowns cover art: face painting, juggling and balloon art at an outdoor party"),
     hero: img("variety", 5, "Smiling clown with a green wig and red nose"),
-    gallery: gallery("variety", [1, 4, 5, 12, 17, 7, 8, 9, 25, 19, 26, 14, 22, 23, 24], "Party clown"),
+    gallery: gallery("variety", [1, 4, 5, 12, 17, 7, 8, 9, 25, 19, 26, 43, 14, 22, 23, 24], "Party clown"),
     videos: [video("party-clown-entrance", 478, 850, "Clown party entrance")],
     seoTitle: "Party Clowns for Hire — Kids' Birthday Clowns",
     seoDescription:
@@ -405,6 +412,11 @@ export const acts: Act[] = [
       video("jugglers-gym-show", 720, 1280, "Juggling show in the gym"),
       video("jugglers-hall-clubs", 720, 1280, "Clubs in the banquet hall"),
       video("jugglers-camp-circle", 720, 1280, "Camp juggling show"),
+      video("jugglers-birthday-party", 720, 1280, "Juggling at a birthday party"),
+      video("jugglers-community-center", 720, 1280, "Community center show"),
+      video("jugglers-backyard-show", 720, 1280, "Backyard show for kids"),
+      video("jugglers-unicycle-night", 720, 1280, "Unicycle under the lights"),
+      video("jugglers-bike-balance", 720, 1280, "Bike balancing stunt"),
       video("party-festival-juggling", 960, 720, "Festival juggling"),
     ],
     seoTitle: "Hire a Juggler — Juggling, Unicycle & Circus Shows",
@@ -460,7 +472,7 @@ export const acts: Act[] = [
       [2, 3, 6, 34, 11, 13, 20, 15, 37, 21, 18, 38, 35, 36, 28, 10, 16, 27, 29, 30, 31, 32, 33],
       "Face painting and balloon art",
     ),
-    videos: [],
+    videos: [video("face-paint-reveal", 464, 832, "Face paint reveal")],
     seoTitle: "Face Painters & Balloon Twisters for Hire",
     seoDescription:
       "Hire face painters and balloon twisters for kids' parties, schools, festivals and corporate events — face art, balloon animals and balloon décor. Free quote.",

@@ -11,7 +11,9 @@ export function Videos({ videos }: { videos: Video[] }) {
   const cols = wide.length * 2 + tall.length;
   if (cols <= 4) {
     // e.g. one widescreen + one or two verticals: share a single row, widescreen spans two columns.
-    return <VideoGrid videos={[...wide, ...tall]} className={cols === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"} spanWide />;
+    return (
+      <VideoGrid videos={[...wide, ...tall]} className={cols === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"} spanWide />
+    );
   }
   if (wide.length && cols % 5 === 0) {
     // Fills whole rows of five: each widescreen spans two columns beside the verticals.
@@ -25,13 +27,36 @@ export function Videos({ videos }: { videos: Video[] }) {
   }
   return (
     <div className="grid gap-3 sm:gap-4">
-      {tall.length ? <VideoGrid videos={tall} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-5" /> : null}
+      {tall.length ? (
+        <VideoGrid
+          videos={tall}
+          className={
+            "grid-cols-2 md:grid-cols-3 " +
+            // Pick a desktop column count that fills whole rows.
+            (tall.length % 5 === 0
+              ? "lg:grid-cols-5"
+              : tall.length % 4 === 0
+                ? "lg:grid-cols-4"
+                : tall.length % 3 === 0
+                  ? "lg:grid-cols-3"
+                  : "lg:grid-cols-5")
+          }
+        />
+      ) : null}
       {wide.length ? <VideoGrid videos={wide} className="sm:grid-cols-2" /> : null}
     </div>
   );
 }
 
-function VideoGrid({ videos, className, spanWide = false }: { videos: Video[]; className: string; spanWide?: boolean }) {
+function VideoGrid({
+  videos,
+  className,
+  spanWide = false,
+}: {
+  videos: Video[];
+  className: string;
+  spanWide?: boolean;
+}) {
   const [playing, setPlaying] = useState<number | null>(null);
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
 
