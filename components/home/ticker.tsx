@@ -2,12 +2,11 @@ const items = [
   "Michael Jackson Tribute",
   "Elvis Tribute",
   "Santa Claus",
-  "Spider-Man",
+  "Superheroes",
   "Clowns",
   "Jugglers",
   "Face Painting",
-  "Balloon Art",
-  "Actors & Pranksters",
+  "Balloon Twisting",
 ];
 
 export function Ticker() {

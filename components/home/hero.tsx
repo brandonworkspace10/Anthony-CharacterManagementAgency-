@@ -266,11 +266,11 @@ export function Hero() {
                   <div
                     className="animate-marquee-y flex flex-col gap-2.5 will-change-transform sm:gap-3"
                     style={{
-                      animationDuration: `${[46, 58, 52][ci]}s`,
+                      animationDuration: `${[35, 44, 39][ci]}s`,
                       animationDirection: ci === 1 ? "reverse" : "normal",
                     }}
                   >
-                    {[...col, ...col, ...col, ...col].map((im, i) => (
+                    {[...col, ...col].map((im, i) => (
                       <div
                         key={i}
                         className="relative aspect-[3/4] overflow-hidden rounded-[16px] bg-ink-3 ring-1 ring-white/10"

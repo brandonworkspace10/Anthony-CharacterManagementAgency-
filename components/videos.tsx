@@ -13,6 +13,16 @@ export function Videos({ videos }: { videos: Video[] }) {
     // e.g. one widescreen + one or two verticals: share a single row, widescreen spans two columns.
     return <VideoGrid videos={[...wide, ...tall]} className={cols === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"} spanWide />;
   }
+  if (wide.length && cols % 5 === 0) {
+    // Fills whole rows of five: each widescreen spans two columns beside the verticals.
+    return (
+      <VideoGrid
+        videos={[...tall.slice(0, 3), ...wide, ...tall.slice(3)]}
+        className="grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+        spanWide
+      />
+    );
+  }
   return (
     <div className="grid gap-3 sm:gap-4">
       {tall.length ? <VideoGrid videos={tall} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-5" /> : null}

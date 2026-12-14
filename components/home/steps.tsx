@@ -9,7 +9,7 @@ const steps = [
   {
     n: "01",
     title: "Tell us who you need",
-    text: "One Santa, a Spider-Man and two face painters, or a full cast of characters — tell us what you're picturing, plus the date and location. Takes about two minutes, or just call.",
+    text: "One Santa, a superhero and two face painters, or a full cast of characters — tell us what you're picturing, plus the date and location. Takes about two minutes, or just call.",
   },
   {
     n: "02",

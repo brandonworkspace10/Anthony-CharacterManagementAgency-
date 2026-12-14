@@ -27,8 +27,7 @@ export type OccasionId =
   | "corporate"
   | "schools"
   | "milestones"
-  | "festivals"
-  | "productions";
+  | "festivals";
 
 export const occasions: {
   id: OccasionId;
@@ -79,13 +78,6 @@ export const occasions: {
     label: "Festivals & community events",
     blurb: "Stage-ready performers and walk-around characters for crowds of every size.",
     image: img("covers", 5, "Illustration of a juggler, face painter and balloon art at an outdoor festival"),
-  },
-  {
-    id: "productions",
-    phrase: "a shoot or production",
-    label: "Film, video & content",
-    blurb: "Actors and on-camera talent for shoots, commercials, podcasts and staged pranks.",
-    image: img("actors", 5, "Actor on a rooftop film set at night"),
   },
 ];
 
@@ -203,99 +195,133 @@ export const acts: Act[] = [
       "Book Santa Claus for home visits, office holiday parties, schools and tree lightings. Elf helpers available.",
   },
   {
-    slug: "spider-man",
-    name: "Spider-Man Appearances",
-    short: "Spider-Man",
+    slug: "superhero-appearances",
+    name: "Superhero Appearances",
+    short: "Superheroes",
     kicker: "Superhero parties",
-    headline: "Your little hero's favorite web-slinger.",
+    headline: "Your little hero's favorite heroes, live.",
     intro:
-      "Superhero party appearances in movie-quality suits — the classic red-and-blue and the black suit — with a performer who knows exactly how to make a five-year-old's day.",
+      "Superhero party appearances in movie-quality suits — Spider-Man, the Hulk and more — with performers who know exactly how to make a five-year-old's day.",
     body: [
-      "Spider-Man arrives in character and keeps the energy high from the first web-shooter pose to the last photo. Kids get hero moments, parents get the pictures, and the birthday kid gets the best seat in the house.",
-      "Perfect for backyard and pool parties, party venues, daycares and community events.",
+      "Our heroes arrive in character and keep the energy high from the first power pose to the last photo. Kids get hero moments, parents get the pictures, and the birthday kid gets the best seat in the house.",
+      "Perfect for backyard and pool parties, party venues, daycares and community events. Tell us who your guest of honor is a fan of and we'll match the hero.",
     ],
     highlights: [
-      { title: "Movie-quality suits", text: "Classic red-and-blue and black-suit looks." },
+      { title: "Movie-quality suits", text: "Spider-Man in the classic and black suits, the Hulk and more." },
       { title: "Hero moments", text: "Poses, games and a birthday moment the guest of honor won't forget." },
       { title: "Photo-ready", text: "Plenty of time for pictures with every kid at the party." },
     ],
     formats: ["Birthday party appearance", "Photo meet & greet", "Daycare & school visit", "Community event walk-around"],
     occasions: ["birthdays", "schools", "festivals"],
     card: img("spider", 1, "Spider-Man crouching with the birthday boy at a backyard party"),
-    cover: img("roster", 4, "Spider-Man cover art: Spider-Man swinging between city skyscrapers"),
+    cover: img("roster", 4, "Superhero cover art: Spider-Man swinging between city skyscrapers"),
     hero: img("spider", 5, "Spider-Man standing tall in full costume"),
-    gallery: gallery("spider", [1, 2, 3, 4, 5, 6, 7, 8, 9], "Spider-Man party performer"),
-    videos: [],
-    seoTitle: "Spider-Man Party Character for Hire",
+    gallery: gallery("spider", [7, 1, 2, 3, 4, 5, 6, 8, 9], "Superhero party performer"),
+    videos: [
+      video("superhero-hulk-party", 720, 1280, "The Hulk at a party venue"),
+      video("superhero-hulk-street", 720, 900, "The Hulk makes an entrance"),
+    ],
+    seoTitle: "Superhero Party Characters for Hire — Spider-Man, Hulk & More",
     seoDescription:
-      "Book a Spider-Man party character for kids' birthday parties, daycares and community events.",
+      "Book superhero party characters like Spider-Man and the Hulk for kids' birthday parties, daycares and community events.",
   },
   {
-    slug: "party-entertainers",
-    name: "Clowns, Jugglers, Face Painters & Balloon Artists",
-    short: "Party Entertainers",
-    kicker: "Variety & kids' entertainment",
+    slug: "clowns",
+    name: "Clowns",
+    short: "Clowns",
+    kicker: "Kids' entertainment",
     headline: "The party starts the second they walk in.",
     intro:
-      "Clowns, jugglers, unicyclists, face painters and balloon artists — booked individually or as a team to keep every guest entertained from start to finish.",
+      "Professional party clowns who bring the games, the gags, the balloon twisting and the big laughs — from toddlers' birthdays to family festivals.",
     body: [
-      "Our variety performers play libraries, schools, camps, backyards and festival grounds. Juggling and unicycle shows hold a room of kids spellbound, face painters turn lines into a gallery of butterflies, superheroes and sugar skulls, and balloon artists twist everything from swords to full-size sculptures.",
-      "Need décor too? Our balloon artists build columns, walls, centerpieces and character sculptures that set the scene before the party even starts.",
+      "Our clowns play backyards, party rooms, libraries, schools and festival grounds. Every visit is built around the kids: a big entrance, interactive games and magic, music and dancing, and a parade of balloon creations to take home.",
+      "Book one clown for a birthday or a team for a festival. Add face painting or balloon décor and the whole party is covered.",
     ],
     highlights: [
-      { title: "Shows that hold a crowd", text: "Juggling, unicycle and clown shows for kids and families." },
-      { title: "Face painting for all ages", text: "From cheek art to full sugar-skull designs." },
-      { title: "Balloon twisting & décor", text: "Take-home creations plus columns, walls and sculptures." },
+      { title: "Interactive shows", text: "Games, gags, music and dancing that pull every kid in." },
+      { title: "Balloon creations", text: "Swords, animals and balloon hats for every guest." },
+      { title: "Party-ready", text: "Arrive in full costume and run the party so you can enjoy it." },
     ],
-    formats: ["Clown show", "Juggling & unicycle show", "Face painting", "Balloon twisting", "Balloon décor"],
-    occasions: ["birthdays", "schools", "festivals", "corporate"],
+    formats: ["Birthday party show", "Walk-around entertainment", "Balloon twisting", "Festival & community events"],
+    occasions: ["birthdays", "schools", "festivals"],
     card: img("variety", 1, "Two clowns in colorful costumes with balloon swords"),
-    cover: img("roster", 5, "Party entertainers cover art: face painting, juggling and balloon art at an outdoor party"),
-    hero: img("variety", 2, "Smiling boy with a Spider-Man face painting"),
-    gallery: gallery(
-      "variety",
-      Array.from({ length: 40 }, (_, i) => i + 1),
-      "Clowns, jugglers, face painting and balloon art",
-    ),
+    cover: img("roster", 5, "Clowns cover art: face painting, juggling and balloon art at an outdoor party"),
+    hero: img("variety", 5, "Smiling clown with a green wig and red nose"),
+    gallery: gallery("variety", [1, 4, 5, 12, 17, 7, 8, 9, 25, 19, 26, 14, 22, 23, 24], "Party clown"),
+    videos: [video("party-clown-entrance", 478, 850, "Clown party entrance")],
+    seoTitle: "Clowns for Hire — Birthday Party Clowns",
+    seoDescription:
+      "Book a professional party clown for kids' birthday parties, schools, libraries and festivals. Games, balloon twisting and big laughs.",
+  },
+  {
+    slug: "jugglers",
+    name: "Jugglers",
+    short: "Jugglers",
+    kicker: "Variety shows",
+    headline: "Clubs in the air, jaws on the floor.",
+    intro:
+      "Juggling, unicycle and circus-skills shows that hold a room of kids spellbound — and impress the grown-ups just as much.",
+    body: [
+      "Our jugglers perform at libraries, schools, camps, banquets and festivals. Expect clubs, rings and balancing acts, unicycle tricks and German wheel stunts, with plenty of volunteers pulled from the audience.",
+      "Shows scale from an intimate library hour to a festival stage, and work indoors or out.",
+    ],
+    highlights: [
+      { title: "Shows that hold a crowd", text: "Fast, funny juggling and balance acts for all ages." },
+      { title: "Circus skills", text: "Unicycles, German wheel and balancing stunts." },
+      { title: "Audience participation", text: "Kids help with the tricks and become part of the show." },
+    ],
+    formats: ["Juggling show", "Unicycle & circus skills", "Library & school programs", "Festival stage or strolling"],
+    occasions: ["schools", "festivals", "birthdays", "corporate"],
+    card: img("variety", 40, "Juggler performing in a banquet hall"),
+    cover: img("variety", 40, "Juggler performing in a banquet hall"),
+    hero: img("variety", 41, "Juggler performing for children in a library"),
+    gallery: gallery("variety", [40, 41, 42, 39], "Juggler"),
     videos: [
       video("party-banquet-juggling", 720, 1280, "Club juggling at a banquet"),
       video("party-camp-juggling", 720, 1280, "Juggling show for campers"),
       video("party-library-juggling", 720, 1280, "Library juggling show"),
       video("party-german-wheel", 720, 1280, "German wheel stunts"),
-      video("party-clown-entrance", 478, 850, "Clown party entrance"),
+      video("jugglers-chair-balance", 720, 1280, "Chair balancing outdoors"),
+      video("jugglers-gym-show", 720, 1280, "Juggling show in the gym"),
+      video("jugglers-hall-clubs", 720, 1280, "Clubs in the banquet hall"),
+      video("jugglers-camp-circle", 720, 1280, "Camp juggling show"),
       video("party-festival-juggling", 960, 720, "Festival juggling"),
     ],
-    seoTitle: "Clowns, Jugglers, Face Painters & Balloon Artists for Hire",
+    seoTitle: "Jugglers for Hire — Juggling & Circus Shows",
     seoDescription:
-      "Book clowns, jugglers, face painters and balloon artists for kids' parties, schools, libraries, camps and festivals.",
+      "Book a juggler for libraries, schools, camps, birthday parties and festivals. Juggling, unicycle and circus-skills shows.",
   },
   {
-    slug: "actors-pranksters",
-    name: "Professional Actors & Pranksters",
-    short: "Actors & Pranksters",
-    kicker: "On-camera talent",
-    headline: "Talent for the moments you can't script.",
+    slug: "face-painters-balloon-twisters",
+    name: "Face Painters & Balloon Twisters",
+    short: "Face Painters & Balloons",
+    kicker: "Art for every guest",
+    headline: "Every kid leaves as a masterpiece.",
     intro:
-      "Professional actors, on-camera talent and creative performers for productions, content, brand activations and the kind of harmless surprise your guests will replay for years.",
+      "Face painters and balloon twisters who keep the line moving and every guest smiling — from cheek art and full designs to take-home balloon creations and décor.",
     body: [
-      "Our actors work on film sets, podcasts and branded content — and they bring that same polish to live events. Cast a character for a launch, a role for your shoot, or a staged prank that turns a party into a punchline.",
-      "Tell us what you have in mind — one actor or a full cast — and we'll line up the talent and put together a clear quote.",
+      "Our face painters turn a line of kids into a gallery of butterflies, superheroes, tigers and sugar skulls, with designs for all ages. Our balloon twisters make everything from swords and animals to full-size sculptures.",
+      "Need décor too? Our balloon artists build columns, walls, centerpieces and character sculptures that set the scene before the party even starts.",
     ],
     highlights: [
-      { title: "On-camera ready", text: "Experienced on sets, shoots and studio productions." },
-      { title: "Staged pranks & surprises", text: "Harmless, rehearsed and built around your guest of honor." },
-      { title: "Brand & event characters", text: "Talent for activations, launches and themed events." },
+      { title: "Face painting for all ages", text: "From quick cheek art to full sugar-skull designs." },
+      { title: "Balloon twisting", text: "Animals, swords, hats and characters to take home." },
+      { title: "Balloon décor", text: "Columns, walls, centerpieces and sculptures." },
     ],
-    formats: ["Film & video roles", "Commercial & content shoots", "Staged pranks", "Event characters"],
-    occasions: ["productions", "corporate", "milestones"],
-    card: img("actors", 5, "Actor performing on a rooftop film set at night"),
-    cover: img("roster", 6, "Actors and pranksters cover art: a prankster signaling to keep quiet"),
-    hero: img("actors", 2, "Actor on set beside a film camera and SUV"),
-    gallery: gallery("actors", [7, 3, 2, 4, 5, 11, 6], "Actors and production"),
+    formats: ["Face painting", "Balloon twisting", "Balloon décor", "Festival & event booths"],
+    occasions: ["birthdays", "schools", "festivals", "corporate"],
+    card: img("variety", 2, "Smiling boy with a Spider-Man face painting"),
+    cover: img("variety", 2, "Smiling boy with a Spider-Man face painting"),
+    hero: img("variety", 34, "Boy with a red fox face painting"),
+    gallery: gallery(
+      "variety",
+      [2, 3, 6, 34, 11, 13, 20, 15, 37, 21, 18, 38, 35, 36, 28, 10, 16, 27, 29, 30, 31, 32, 33],
+      "Face painting and balloon art",
+    ),
     videos: [],
-    seoTitle: "Actors & Pranksters for Hire — On-Camera Talent",
+    seoTitle: "Face Painters & Balloon Twisters for Hire",
     seoDescription:
-      "Book professional actors, on-camera talent and staged pranks for productions, content shoots, brand activations and parties.",
+      "Book face painters and balloon twisters for kids' parties, schools, festivals and corporate events. Balloon décor available.",
   },
 ];
 
@@ -307,23 +333,30 @@ export function actsFor(occasion: OccasionId) {
   return acts.filter((a) => a.occasions.includes(occasion));
 }
 
+/** Anthony's "Cover Photo" picks from the shared folder, plus the MJ studio portrait he asked to keep. */
 export const heroWall: Img[][] = [
   [
-    img("mj", 12, "Michael Jackson tribute artists with the sequin glove and red Thriller jacket"),
+    img("mj", 1, "Michael Jackson tribute artist on stage in a crystal jacket"),
     img("variety", 2, "Child with Spider-Man face paint"),
-    img("santa", 1, "Santa with two girls by the fireplace"),
+    img("santa", 6, "Santa Claus beside the North Pole mailbox"),
+    img("variety", 12, "Two clowns at a party"),
     img("elvis", 1, "Elvis tribute at a birthday party"),
+    img("variety", 40, "Juggler in a banquet hall"),
   ],
   [
-    img("spider", 1, "Spider-Man with the birthday boy"),
-    img("variety", 1, "Two clowns with balloon swords"),
-    img("mj", 5, "Kids dancing with a Michael Jackson tribute"),
+    img("spider", 7, "Spider-Man with a young fan"),
+    img("mj", 6, "Michael Jackson tribute in a black and gold jacket"),
     img("variety", 6, "Balloon monkeys"),
+    img("santa", 9, "Santa Claus on a holiday stage"),
+    img("variety", 4, "Clown with kids at a birthday party"),
+    img("mj", 17, "Two Michael Jackson tribute artists on stage"),
   ],
   [
-    img("santa", 7, "Santa and an elf"),
-    img("mj", 6, "Michael Jackson tribute in a gold-trimmed jacket"),
-    img("variety", 3, "Girl with butterfly face paint"),
-    img("spider", 2, "Spider-Man in the black suit"),
+    img("santa", 12, "Santa Claus with a child by the tree"),
+    img("variety", 1, "Two clowns with balloon swords"),
+    img("mj", 8, "Michael Jackson tribute in the red jacket on stage"),
+    img("variety", 37, "Two kids with mustache face paint"),
+    img("mj", 10, "Michael Jackson tribute concert on an outdoor stage"),
+    img("variety", 17, "Clown surrounded by kids and balloons"),
   ],
 ];

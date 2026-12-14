@@ -6,13 +6,13 @@ import { Reveal, SplitHeading } from "@/components/motion";
 export const metadata: Metadata = {
   title: "Join the Roster — Performers Wanted",
   description:
-    "Tribute artists, costumed characters, clowns, jugglers, face painters, balloon artists and actors: apply to join the East Coast Entertainment roster.",
+    "Tribute artists, costumed characters, clowns, jugglers, face painters and balloon twisters: apply to join the BDA roster.",
   alternates: { canonical: "/join" },
 };
 
 const perks = [
   ["More bookings, less chasing", "We bring the clients and handle the back-and-forth, so you can focus on the show."],
-  ["Events that fit you", "Birthdays, corporate parties, festivals, holiday visits and productions."],
+  ["Events that fit you", "Birthdays, corporate parties, festivals, holiday visits and more."],
   ["A team behind you", "Clear event details up front and one point of contact for every booking."],
 ];
 
@@ -35,7 +35,7 @@ export default function JoinPage() {
           <Reveal delay={0.17}>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-mist">
               We&apos;re always looking for reliable, professional talent — tribute artists, costumed characters,
-              variety performers and actors.
+              clowns, jugglers, face painters and balloon twisters.
             </p>
           </Reveal>
           <ul className="mt-10 grid gap-6">

@@ -112,12 +112,7 @@ export function Logo({ className = "" }: { className?: string }) {
           <path d="M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6l-6.2 4.1 2-7.2L2 8.9l7.4-.3z" />
         </svg>
       </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[17px] font-extrabold tracking-[-0.02em]">East Coast</span>
-        <span className="mt-[3px] text-[9.5px] font-semibold uppercase tracking-[0.32em] text-mist">
-          Entertainment
-        </span>
-      </span>
+      <span className="font-display text-[24px] font-extrabold leading-none tracking-[-0.03em]">BDA</span>
     </span>
   );
 }

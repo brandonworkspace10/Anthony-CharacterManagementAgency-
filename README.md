@@ -1,7 +1,7 @@
-# East Coast Entertainment
+# BDA
 
-Marketing and booking site for East Coast Entertainment, an independent booking agency for tribute artists,
-costumed characters, party entertainers and on-camera talent — one performer or a whole cast.
+Marketing and booking site for BDA, an independent booking agency for tribute artists,
+costumed characters and party entertainers — one performer or a whole cast.
 
 **Stack:** Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4, Motion, Lenis smooth scroll.
 
@@ -39,4 +39,4 @@ See `.env.example`.
 ## Deploy
 
 Import the repo into Vercel (framework auto-detected), set the env vars above, and point
-`eastcoastentertainment123.com` at the project.
+the new domain at the project (set `NEXT_PUBLIC_SITE_URL` to match).

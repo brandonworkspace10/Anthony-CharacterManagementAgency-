@@ -13,19 +13,15 @@ export const faqs = [
   },
   {
     q: "Where can performers appear?",
-    a: "Homes, backyards, party venues, restaurants, offices, schools, libraries, camps, senior communities, festivals and film sets. If guests can gather there, we can usually make it work.",
+    a: "Homes, backyards, party venues, restaurants, offices, schools, libraries, camps, senior communities, festivals and community events. If guests can gather there, we can usually make it work.",
   },
   {
     q: "Can I book more than one performer for the same event?",
-    a: "Absolutely — it's what we do best. Ask for as many characters as your event needs: a Spider-Man and a team of face painters, Santa plus elves, or a full cast for a festival or corporate event. One call or one inquiry covers them all.",
+    a: "Absolutely — it's what we do best. Ask for as many characters as your event needs: a superhero and a team of face painters, Santa plus elves, or a full cast for a festival or corporate event. One call or one inquiry covers them all.",
   },
   {
     q: "What do I need to have ready on the day?",
     a: "Not much. When we confirm your booking we'll go over anything the performer needs — like space to perform, a chair for Santa, or a place to play music — so the day runs smoothly.",
-  },
-  {
-    q: "Do you provide actors for film, video or content shoots?",
-    a: "Yes. Our actors and on-camera talent work on productions, commercials, podcasts and branded content, and can play characters for events and staged pranks. Tell us about the project and we'll suggest talent.",
   },
   {
     q: "I'm a performer. Can I join your roster?",

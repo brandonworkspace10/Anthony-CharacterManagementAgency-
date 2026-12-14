@@ -65,11 +65,11 @@ export function Roster({ initial = "all", syncUrl = false }: { initial?: Filter;
           transition={{ duration: 0.25 }}
           className="mt-6 min-h-[28px] max-w-2xl text-[16px] text-mist"
         >
-          {active ? active.blurb : "Six specialties, one booking agency. Tap any act to see real photos and videos."}
+          {active ? active.blurb : "Every specialty, one booking agency. Tap any act to see real photos and videos."}
         </motion.p>
       </AnimatePresence>
 
-      <motion.ul layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {list.map((a, i) => (
             <motion.li

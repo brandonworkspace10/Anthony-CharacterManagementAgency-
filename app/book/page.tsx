@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Get a Free Quote",
   description:
-    "Request a free, no-obligation quote for tribute artists, Santa, Spider-Man, clowns, face painters, balloon artists and actors — one performer or a full cast.",
+    "Request a free, no-obligation quote for tribute artists, Santa, superheroes, clowns, jugglers, face painters and balloon twisters — one performer or a full cast.",
   alternates: { canonical: "/book" },
 };
 
