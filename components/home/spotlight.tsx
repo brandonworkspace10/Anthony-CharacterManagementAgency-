@@ -93,8 +93,8 @@ function LoopVideo() {
     <div className="relative overflow-hidden rounded-[22px] bg-ink-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/15">
       <video
         ref={ref}
-        src="/media/video/mj-thriller-dinner.mp4"
-        poster="/media/video/mj-thriller-dinner.jpg"
+        src="/media/video/mj-jesse-reel.mp4"
+        poster="/media/video/mj-jesse-reel.jpg"
         muted
         loop
         playsInline
