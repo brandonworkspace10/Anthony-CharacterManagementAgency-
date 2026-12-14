@@ -5,6 +5,7 @@ const items = [
   "Superheroes",
   "Clowns",
   "Jugglers",
+  "Magicians",
   "Face Painting",
   "Balloon Twisting",
 ];

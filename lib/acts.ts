@@ -1,6 +1,13 @@
 import media from "./media.json";
 
-export type Img = { src: string; w: number; h: number; blur: string; alt: string; /** Focal point for object-position when cropped. */ pos: string };
+export type Img = {
+  src: string;
+  w: number;
+  h: number;
+  blur: string;
+  alt: string;
+  /** Focal point for object-position when cropped. */ pos: string;
+};
 export type Video = { src: string; poster: string; w: number; h: number; title: string };
 
 type Cat = keyof typeof media;
@@ -21,13 +28,7 @@ function video(name: string, w: number, h: number, title: string): Video {
   return { src: `/media/video/${name}.mp4`, poster: `/media/video/${name}.jpg`, w, h, title };
 }
 
-export type OccasionId =
-  | "birthdays"
-  | "holiday"
-  | "corporate"
-  | "schools"
-  | "milestones"
-  | "festivals";
+export type OccasionId = "birthdays" | "holiday" | "corporate" | "schools" | "milestones" | "festivals";
 
 export const occasions: {
   id: OccasionId;
@@ -123,17 +124,24 @@ export const acts: Act[] = [
     formats: ["Featured stage show", "Surprise entrance", "Dance-party set", "Meet & greet + photos"],
     occasions: ["corporate", "milestones", "birthdays", "festivals"],
     card: img("mj", 3, "Two Michael Jackson tribute artists in Thriller and military jackets"),
-    cover: img("roster", 1, "Michael Jackson tribute cover art: performer in a white suit and fedora on a moonlit street"),
+    cover: img(
+      "roster",
+      1,
+      "Michael Jackson tribute cover art: performer in a white suit and fedora on a moonlit street",
+    ),
     hero: img("mj", 1, "Michael Jackson tribute artist on stage in a crystal jacket under blue lights"),
-    gallery: gallery("mj", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "Michael Jackson tribute performer"),
+    gallery: gallery(
+      "mj",
+      [22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+      "Michael Jackson tribute performer",
+    ),
     videos: [
       video("mj-thriller-dinner", 720, 1280, "Thriller at a dinner party"),
       video("mj-red-jacket-crowd", 720, 1280, "Working the room in the red jacket"),
       video("mj-parade-stage", 1280, 720, "Halloween parade main stage"),
     ],
     seoTitle: "Michael Jackson Impersonator for Hire",
-    seoDescription:
-      "Book a Michael Jackson tribute artist for birthdays, Sweet 16s, corporate events and festivals.",
+    seoDescription: "Book a Michael Jackson tribute artist for birthdays, Sweet 16s, corporate events and festivals.",
   },
   {
     slug: "elvis-tribute",
@@ -211,7 +219,12 @@ export const acts: Act[] = [
       { title: "Hero moments", text: "Poses, games and a birthday moment the guest of honor won't forget." },
       { title: "Photo-ready", text: "Plenty of time for pictures with every kid at the party." },
     ],
-    formats: ["Birthday party appearance", "Photo meet & greet", "Daycare & school visit", "Community event walk-around"],
+    formats: [
+      "Birthday party appearance",
+      "Photo meet & greet",
+      "Daycare & school visit",
+      "Community event walk-around",
+    ],
     occasions: ["birthdays", "schools", "festivals"],
     card: img("spider", 1, "Spider-Man crouching with the birthday boy at a backyard party"),
     cover: img("roster", 4, "Superhero cover art: Spider-Man swinging between city skyscrapers"),
@@ -273,7 +286,11 @@ export const acts: Act[] = [
     formats: ["Juggling show", "Unicycle & circus skills", "Library & school programs", "Festival stage or strolling"],
     occasions: ["schools", "festivals", "birthdays", "corporate"],
     card: img("variety", 40, "Juggler performing in a banquet hall"),
-    cover: img("variety", 40, "Juggler performing in a banquet hall"),
+    cover: img(
+      "roster",
+      7,
+      "Jugglers cover art: two jugglers keeping clubs and balls in the air at an outdoor festival",
+    ),
     hero: img("variety", 41, "Juggler performing for children in a library"),
     gallery: gallery("variety", [40, 41, 42, 39], "Juggler"),
     videos: [
@@ -311,7 +328,11 @@ export const acts: Act[] = [
     formats: ["Face painting", "Balloon twisting", "Balloon décor", "Festival & event booths"],
     occasions: ["birthdays", "schools", "festivals", "corporate"],
     card: img("variety", 2, "Smiling boy with a Spider-Man face painting"),
-    cover: img("variety", 2, "Smiling boy with a Spider-Man face painting"),
+    cover: img(
+      "roster",
+      8,
+      "Face painters and balloon twisters cover art: a balloon dog and a butterfly face painting at a party",
+    ),
     hero: img("variety", 34, "Boy with a red fox face painting"),
     gallery: gallery(
       "variety",
@@ -322,6 +343,34 @@ export const acts: Act[] = [
     seoTitle: "Face Painters & Balloon Twisters for Hire",
     seoDescription:
       "Book face painters and balloon twisters for kids' parties, schools, festivals and corporate events. Balloon décor available.",
+  },
+  {
+    slug: "magicians",
+    name: "Magicians",
+    short: "Magicians",
+    kicker: "Magic & illusion",
+    headline: "The trick they'll still be trying to figure out.",
+    intro:
+      "Close-up and stage magicians who leave guests of every age asking \u201chow did they do that?\u201d \u2014 from birthday-party magic shows to strolling sleight of hand at corporate events.",
+    body: [
+      "For kids, our magicians build a show around the birthday child: comedy, audience volunteers and a big finish that gets the whole room cheering. For grown-up crowds, it's close-up card magic and mind reading performed right in guests' hands.",
+      "Book a stage show, strolling close-up magic during cocktail hour, or both.",
+    ],
+    highlights: [
+      { title: "Kids' magic shows", text: "Comedy, volunteers and a birthday child who becomes the star." },
+      { title: "Close-up magic", text: "Cards, coins and mind reading, inches from your guests' eyes." },
+      { title: "Stage illusions", text: "A featured show for schools, festivals and company events." },
+    ],
+    formats: ["Birthday magic show", "Strolling close-up magic", "Stage show", "School & library programs"],
+    occasions: ["birthdays", "corporate", "schools", "milestones", "festivals"],
+    card: img("roster", 9, "Magician presenting a floating ace of spades under a spotlight"),
+    cover: img("roster", 9, "Magicians cover art: a magician presenting a floating ace of spades under a spotlight"),
+    hero: img("roster", 9, "Magician presenting a floating ace of spades under a spotlight"),
+    gallery: [],
+    videos: [],
+    seoTitle: "Magicians for Hire — Kids' Magic Shows & Close-Up Magic",
+    seoDescription:
+      "Book a magician for kids' birthday parties, corporate events, schools and weddings. Stage shows and strolling close-up magic.",
   },
 ];
 

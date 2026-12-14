@@ -1,55 +1,4 @@
 {
- "actors": [
-  {
-   "src": "/media/actors/02.webp",
-   "w": 820,
-   "h": 1008,
-   "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZQDA3B6VGC7n7CJOMzPsAP7MZ3SOjKxDNBUH5CokB6oSk+wf3aGIvyZXocyYjwu6SnPi24wt80yYIBZR4YixwVsPsKBcdUhWTu5JvdJE6205HRN+tFIOLOUK4VROAAA=",
-   "pos": "50% 50%"
-  },
-  {
-   "src": "/media/actors/03.webp",
-   "w": 998,
-   "h": 648,
-   "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoUAA0APu1iqk4ppaQiMAgBMB2JZwDKABuUl+nbal9Cb8AA/XNikVn2wYROKQ+XXG5SNhID5U/U5ULKPkP+fLjB+v9rXsnTpmPDp+LfglkpcJk0AAA=",
-   "pos": "50% 50%"
-  },
-  {
-   "src": "/media/actors/04.webp",
-   "w": 1024,
-   "h": 666,
-   "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwDE2ywBd0YCK5aIcqIAAP4a4RwiBpZpKrCbzGrYDE23qGZY/L4NSoSzHoxILwF8EHNGt3cBnBmcC050nh4KCkRoAA==",
-   "pos": "50% 50%"
-  },
-  {
-   "src": "/media/actors/05.webp",
-   "w": 862,
-   "h": 976,
-   "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwBACdASoSABQAPuFgp02opaOiMAwBEBwJQBajUABp1Zmn2gdlwbQC+QQgR2HcXgAA/vKhUnCdhtT7e/qtFB4urZZUpeTO9Ku1Us3Zsm5CnIMOo1ec7WqkS6Pb4hIL0KeXSuGhbaHf8ipdmfiiYAlvBJpjzFOGEnwFUgkvdHpkwd8AAAA=",
-   "pos": "50% 50%"
-  },
-  {
-   "src": "/media/actors/06.webp",
-   "w": 810,
-   "h": 1008,
-   "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwDA3YyKlF1saFz0fSAc/YAA3aBCXthVtmjaZigMmVyie/I/9ubUf8HPT52rL9YW1r/CPIv5PAQKSBkqCU47JQJjjxYae/hwlmIOPZ5LDBe64WNy88QbtXVcPdiuuorJvuIL/heYZvEtdye5O0ixyICoqlcJuCPAAA==",
-   "pos": "50% 50%"
-  },
-  {
-   "src": "/media/actors/07.webp",
-   "w": 1044,
-   "h": 672,
-   "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwAAP9FAxqd+FQdbMADOGm45eBZOLLjgWFMv7bw7GrmWCWTvhPI9xc45WnDW5EjUnU7mBosTWCkw1U02D6N8JX8+f/2HPzdxs2At9tu2ygk7yuxPZamCE0HcAToiePwAAA==",
-   "pos": "50% 50%"
-  },
-  {
-   "src": "/media/actors/11.webp",
-   "w": 866,
-   "h": 1300,
-   "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JQBdgAw9uDrsMnBo4jxIA/uHPrnx1Qo1PUx13hWbfBJgB+PkLoMU+sXha4rTeNuk3Javy336rQRAQtuk0O7MQ2OO7MAL0r8UBQJFrBvjvQ2sgAAA=",
-   "pos": "50% 50%"
-  }
- ],
  "mj": [
   {
    "src": "/media/mj/01-466e46d4.webp",
@@ -197,6 +146,13 @@
    "h": 1600,
    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoJABAAA4BaJZQC7AYrnbPtM5hcTIAA38df1n9QON49jYQrYp2YmzUF/B2wwQIYTODZMSeZ5c62haqeWm43wWBK3fUwfhkF/GmLhb1qf93p9TaMgsZT4zgA",
    "pos": "50% 50%"
+  },
+  {
+   "src": "/media/mj/22-d71c09d7.webp",
+   "w": 956,
+   "h": 1282,
+   "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoMABAAA4BaJYgCdAYu5lH+ijUHagAA9l+39eZXsT1b458Gjw0rw1tCBvtbFU59TQfd3kJBE1Sl21vUJ0bEMOGqLw5E2a5a1FuFndyOmGl22aexaz7IQao4p3kngAAA",
+   "pos": "50% 35%"
   }
  ],
  "elvis": [
@@ -785,11 +741,25 @@
    "pos": "50% 30%"
   },
   {
-   "src": "/media/roster/06-a64ebeb4.webp",
-   "w": 460,
-   "h": 575,
-   "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwAgCdASoNABAAA4BaJbACdAYu5jYh+yTcAAD9OxhSiP52LgNnIRNHjFvC1a0cR1VUD6gcVgUwtJyCe2bnCPW3EaTHXnBaSlXzq1SUM2ObRVumHa+zJQ4KkFXA5X14RBZ9j7cYzzpy7e2JzDIbnzc+UCjcvkdoVB7FG2QA",
-   "pos": "50% 30%"
+   "src": "/media/roster/07-58966332.webp",
+   "w": 1800,
+   "h": 1127,
+   "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAoAA4BaJZgCdIDZDWlqKIIAAOGXR3n+uXTNsvOUFVSsOCnc20x+RIPvgXV3TBkqkiqbij5Qio80o+glWukc7xeC4sadKtSbvm3MTr7BOLdkhgjjt6ZIAsAAAA==",
+   "pos": "72% 40%"
+  },
+  {
+   "src": "/media/roster/08-afd271ae.webp",
+   "w": 2048,
+   "h": 756,
+   "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAYAA4BaJbACdADO+v31SAD9mh3x1SSCCbSFWIM3wxh/gXKJSAP8qJ0KCWp09UtqUKKXXDEZnRjvFwa1Mrwpac4LUEz2bWy434zxAAA=",
+   "pos": "66% 50%"
+  },
+  {
+   "src": "/media/roster/09-555bddb2.webp",
+   "w": 2048,
+   "h": 1277,
+   "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAQCdASoQAAoAA4BaJYwCdAEGdBAA/viNtbduslSD0QyUrDNlMPqded/aIjMZoWJefawPXEj1OFuGSgAAAA==",
+   "pos": "42% 45%"
   }
  ]
 }

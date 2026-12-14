@@ -54,8 +54,12 @@ export function ActCard({
         </div>
         <div className="mt-5 flex items-center justify-between">
           <span className="text-[13px] text-mist">
-            {act.gallery.length} photos
-            {act.videos.length ? ` · ${act.videos.length} video${act.videos.length === 1 ? "" : "s"}` : ""}
+            {[
+              act.gallery.length ? `${act.gallery.length} photos` : "",
+              act.videos.length ? `${act.videos.length} video${act.videos.length === 1 ? "" : "s"}` : "",
+            ]
+              .filter(Boolean)
+              .join(" · ") || "Photos coming soon"}
           </span>
           <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-cream transition-all duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-[-45deg] group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
             →

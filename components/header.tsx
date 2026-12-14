@@ -152,7 +152,7 @@ export function Header() {
                 transition={{ duration: 0.33, ease: EASE }}
                 className="hidden overflow-hidden lg:block"
               >
-                <div className="mx-auto grid max-w-[1320px] grid-cols-7 gap-4 px-8 pb-8 pt-2">
+                <div className="mx-auto grid max-w-[1320px] grid-cols-8 gap-4 px-8 pb-8 pt-2">
                   {acts.map((a, i) => (
                     <motion.div
                       key={a.slug}

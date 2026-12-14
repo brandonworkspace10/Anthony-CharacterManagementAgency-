@@ -3,7 +3,7 @@ export const site = {
   shortName: "BDA",
   tagline: "Your event. Our entertainment.",
   description:
-    "Book Michael Jackson and Elvis tribute artists, Santa Claus, superheroes, clowns, jugglers, face painters and balloon twisters for parties, holidays and corporate events.",
+    "Book Michael Jackson and Elvis tribute artists, Santa Claus, superheroes, clowns, jugglers, magicians, face painters and balloon twisters for parties, holidays and corporate events.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://eastcoastentertainment123.com",
   phone: "(732) 770-3573",
   phoneHref: "tel:+17327703573",

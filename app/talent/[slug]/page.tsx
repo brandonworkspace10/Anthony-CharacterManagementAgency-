@@ -47,7 +47,7 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
     serviceType: act.kicker,
     description: act.intro,
     url: `${site.url}/talent/${act.slug}`,
-    image: act.gallery.slice(0, 4).map((g) => `${site.url}${g.src}`),
+    image: (act.gallery.length ? act.gallery.slice(0, 4) : [act.hero]).map((g) => `${site.url}${g.src}`),
     provider: { "@id": `${site.url}/#business` },
   };
 
@@ -107,18 +107,20 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
         </section>
       ) : null}
 
-      <section className="py-20 sm:py-28">
-        <Container>
-          <div className="mb-10 flex items-end justify-between gap-6">
-            <SplitHeading
-              text="From *real events.*"
-              className="font-display text-[clamp(38px,5vw,68px)] font-extrabold leading-[0.95] tracking-[-0.045em]"
-            />
-            <p className="hidden text-[14.5px] text-mist sm:block">{act.gallery.length} photos · tap to enlarge</p>
-          </div>
-          <Gallery images={act.gallery} />
-        </Container>
-      </section>
+      {act.gallery.length ? (
+        <section className="py-20 sm:py-28">
+          <Container>
+            <div className="mb-10 flex items-end justify-between gap-6">
+              <SplitHeading
+                text="From *real events.*"
+                className="font-display text-[clamp(38px,5vw,68px)] font-extrabold leading-[0.95] tracking-[-0.045em]"
+              />
+              <p className="hidden text-[14.5px] text-mist sm:block">{act.gallery.length} photos · tap to enlarge</p>
+            </div>
+            <Gallery images={act.gallery} />
+          </Container>
+        </section>
+      ) : null}
 
       <section className="border-t border-line py-24 sm:py-32">
         <Container>

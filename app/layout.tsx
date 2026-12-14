@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     "face painter",
     "balloon twister",
     "juggler",
+    "magician for hire",
     "party entertainment company",
     "kids party entertainers",
     "corporate event entertainment",
