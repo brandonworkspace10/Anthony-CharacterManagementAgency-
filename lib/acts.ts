@@ -139,6 +139,7 @@ export const acts: Act[] = [
       video("mj-thriller-dinner", 720, 1280, "Thriller at a dinner party"),
       video("mj-red-jacket-crowd", 720, 1280, "Working the room in the red jacket"),
       video("mj-parade-stage", 1280, 720, "Halloween parade main stage"),
+      video("mj-performance-montage", 720, 1280, "Moonwalks on every kind of stage"),
     ],
     seoTitle: "Michael Jackson Impersonator for Hire",
     seoDescription: "Book a Michael Jackson tribute artist for birthdays, Sweet 16s, corporate events and festivals.",
@@ -196,8 +197,8 @@ export const acts: Act[] = [
     card: img("santa", 1, "Santa Claus with two girls in holiday dresses by a fireplace"),
     cover: img("roster", 3, "Santa Claus cover art: Santa greeting children at a holiday party"),
     hero: img("santa", 3, "Santa Claus sharing a holiday card with a young girl"),
-    gallery: gallery("santa", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "Santa Claus performer"),
-    videos: [],
+    gallery: gallery("santa", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "Santa Claus performer"),
+    videos: [video("santa-storefront-promo", 1280, 720, "Santa at a storefront holiday promo")],
     seoTitle: "Santa Claus for Hire — Home Visits & Holiday Parties",
     seoDescription:
       "Book Santa Claus for home visits, office holiday parties, schools and tree lightings. Elf helpers available.",

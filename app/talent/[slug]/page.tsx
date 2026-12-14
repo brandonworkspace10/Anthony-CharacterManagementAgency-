@@ -100,7 +100,7 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
                 text="See it *live.*"
                 className="font-display text-[clamp(38px,5vw,68px)] font-extrabold leading-[0.95] tracking-[-0.045em]"
               />
-              <p className="hidden text-[14.5px] text-mist sm:block">{act.videos.length} performance videos</p>
+              <p className="hidden text-[14.5px] text-mist sm:block">{act.videos.length} performance video{act.videos.length === 1 ? "" : "s"}</p>
             </div>
             <Videos videos={act.videos} />
           </Container>
