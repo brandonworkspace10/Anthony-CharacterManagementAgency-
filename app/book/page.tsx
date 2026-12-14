@@ -6,9 +6,9 @@ import { Reveal, SplitHeading } from "@/components/motion";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Get a Free Quote",
+  title: "Get a Free Entertainment Quote",
   description:
-    "Request a free, no-obligation quote for tribute artists, Santa, superheroes, clowns, jugglers, face painters and balloon twisters — one performer or a full cast.",
+    "Request a free, no-obligation quote for tribute artists, Santa, superheroes, clowns, jugglers, magicians and face painters — one performer or a full cast.",
   alternates: { canonical: "/book" },
 };
 

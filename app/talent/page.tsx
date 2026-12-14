@@ -6,9 +6,9 @@ import { Reveal, SplitHeading } from "@/components/motion";
 import { Cta } from "@/components/cta";
 
 export const metadata: Metadata = {
-  title: "Our Talent — Tribute Artists, Characters & Party Entertainers",
+  title: "Party Entertainers for Hire — MJ, Santa, Clowns & More",
   description:
-    "Browse Michael Jackson and Elvis tribute artists, Santa Claus, superheroes, clowns, jugglers, magicians, face painters and balloon twisters — as many performers as your event needs.",
+    "Browse MJ and Elvis impersonators, Santa, superheroes, clowns, jugglers, magicians, face painters and balloon twisters. Book one or a whole cast.",
   alternates: { canonical: "/talent" },
 };
 

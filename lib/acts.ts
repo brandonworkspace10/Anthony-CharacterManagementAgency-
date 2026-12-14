@@ -1,4 +1,5 @@
 import media from "./media.json";
+import { site } from "./site";
 
 export type Img = {
   src: string;
@@ -101,6 +102,8 @@ export type Act = {
   videos: Video[];
   seoTitle: string;
   seoDescription: string;
+  /** Shown on the act page and emitted as FAQPage schema — short, direct answers for search and AI answers. */
+  faqs: { q: string; a: string }[];
 };
 
 export const acts: Act[] = [
@@ -142,7 +145,26 @@ export const acts: Act[] = [
       video("mj-performance-montage", 720, 1280, "Moonwalks on every kind of stage"),
     ],
     seoTitle: "Michael Jackson Impersonator for Hire",
-    seoDescription: "Book a Michael Jackson tribute artist for birthdays, Sweet 16s, corporate events and festivals.",
+    seoDescription:
+      "Hire a Michael Jackson impersonator for birthdays, Sweet 16s, corporate events and festivals — the moonwalk, Thriller and every era of MJ. Get a free quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire a Michael Jackson impersonator?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "What does a Michael Jackson tribute performance include?",
+        a: `You choose the format: a featured stage show, a surprise entrance, a dance-party set or a meet and greet with photos. Our MJ tribute artists bring the moonwalk, the signature moves and wardrobe from every era — Thriller, Bad, Dangerous, Smooth Criminal and Billie Jean.`,
+      },
+      {
+        q: "Is a Michael Jackson impersonator good for a kids' party or a Sweet 16?",
+        a: `Yes. Our performers read the room: a dance-along and moonwalk lesson for a room full of kids, a show-stopping entrance for a Sweet 16, or a full-throttle stage show for a grown-up crowd.`,
+      },
+      {
+        q: "Can I book a Michael Jackson impersonator for a corporate event or festival?",
+        a: `Yes. Our MJ tribute artists perform on theater stages, at street festivals and Halloween parades, and at company parties, and the show is scaled to your venue — from a ballroom stage to a backyard.`,
+      },
+    ],
   },
   {
     slug: "elvis-tribute",
@@ -171,9 +193,27 @@ export const acts: Act[] = [
       video("elvis-viva-finale", 854, 480, "Viva Las Vegas finale"),
       video("elvis-living-room", 540, 960, "Live at a living-room party"),
     ],
-    seoTitle: "Elvis Impersonator for Hire",
+    seoTitle: "Elvis Impersonator for Hire — Live Singing Tribute",
     seoDescription:
-      "Book a live-singing Elvis tribute artist for milestone birthdays, anniversaries, weddings, senior communities and corporate events.",
+      "Hire a live-singing Elvis impersonator for milestone birthdays, anniversaries, weddings, senior communities and company parties. Free, no-obligation quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire an Elvis impersonator?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "Do your Elvis impersonators sing live?",
+        a: `Yes. Our Elvis tribute artists sing the hits live — it's real singing and real showmanship, not a lip-sync act.`,
+      },
+      {
+        q: "What events is an Elvis impersonator good for?",
+        a: `Elvis is the classic choice for 50th and 60th birthdays, anniversaries, senior communities, themed weddings and company parties. Popular formats are a live tribute show, a birthday serenade or a wedding and anniversary set.`,
+      },
+      {
+        q: "Which Elvis era do your performers do?",
+        a: `From the rock 'n' roll '50s to the Vegas jumpsuit years, with rhinestone jumpsuits, capes, scarves and the signature shades. Every show ends with the whole room singing along to Viva Las Vegas.`,
+      },
+    ],
   },
   {
     slug: "santa-claus",
@@ -197,11 +237,37 @@ export const acts: Act[] = [
     card: img("santa", 1, "Santa Claus with two girls in holiday dresses by a fireplace"),
     cover: img("roster", 3, "Santa Claus cover art: Santa greeting children at a holiday party"),
     hero: img("santa", 3, "Santa Claus sharing a holiday card with a young girl"),
-    gallery: gallery("santa", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "Santa Claus performer"),
+    gallery: gallery(
+      "santa",
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+      "Santa Claus performer",
+    ),
     videos: [video("santa-storefront-promo", 1280, 720, "Santa at a storefront holiday promo")],
-    seoTitle: "Santa Claus for Hire — Home Visits & Holiday Parties",
+    seoTitle: "Hire Santa Claus — Home Visits & Holiday Parties",
     seoDescription:
-      "Book Santa Claus for home visits, office holiday parties, schools and tree lightings. Elf helpers available.",
+      "Book Santa Claus for Christmas Eve home visits, office holiday parties, schools and tree lightings. Elf helpers available. Get a free quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire Santa Claus?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "Can Santa visit our home on Christmas Eve?",
+        a: `Yes — Christmas Eve home visits are one of our most popular bookings. Santa arrives in a full, high-quality suit and stays in character from the first ho-ho-ho to the last photo. December books up first, so reach out early.`,
+      },
+      {
+        q: "How far in advance should I book Santa?",
+        a: `As early as you can. December weekends and the days before Christmas go first. If your event is coming up soon, still call or text — we'll always check availability.`,
+      },
+      {
+        q: "Can Santa bring an elf?",
+        a: `Yes. Add an elf helper for a bigger, livelier visit — popular for home visits, photo nights and holiday parties.`,
+      },
+      {
+        q: "Where can Santa appear?",
+        a: `Homes, office holiday parties, photo nights, tree lightings, parades, daycares and schools. We have a range of Santas, so you can book the one who's right for your family and your event.`,
+      },
+    ],
   },
   {
     slug: "superhero-appearances",
@@ -235,9 +301,27 @@ export const acts: Act[] = [
       video("superhero-hulk-party", 720, 1280, "The Hulk at a party venue"),
       video("superhero-hulk-street", 720, 900, "The Hulk makes an entrance"),
     ],
-    seoTitle: "Superhero Party Characters for Hire — Spider-Man, Hulk & More",
+    seoTitle: "Superhero Party Characters — Spider-Man, Hulk & More",
     seoDescription:
-      "Book superhero party characters like Spider-Man and the Hulk for kids' birthday parties, daycares and community events.",
+      "Hire superhero party characters like Spider-Man and the Hulk for kids' birthday parties, daycares and community events. Movie-quality suits. Get a free quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire a superhero for a kids' party?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "Which superheroes can I book?",
+        a: `Spider-Man in the classic red-and-blue and the black suit, and the Hulk. Tell us who your guest of honor is a fan of and we'll let you know which heroes are available for your date.`,
+      },
+      {
+        q: "What does a superhero do at a birthday party?",
+        a: `The hero arrives in character and keeps the energy high with hero poses, games and a special birthday moment for the guest of honor — with plenty of time for photos with every kid at the party.`,
+      },
+      {
+        q: "Can a superhero come to a daycare, school or pool party?",
+        a: `Yes. Our superheroes visit backyard and pool parties, party venues, daycares, schools and community events.`,
+      },
+    ],
   },
   {
     slug: "clowns",
@@ -263,9 +347,27 @@ export const acts: Act[] = [
     hero: img("variety", 5, "Smiling clown with a green wig and red nose"),
     gallery: gallery("variety", [1, 4, 5, 12, 17, 7, 8, 9, 25, 19, 26, 14, 22, 23, 24], "Party clown"),
     videos: [video("party-clown-entrance", 478, 850, "Clown party entrance")],
-    seoTitle: "Clowns for Hire — Birthday Party Clowns",
+    seoTitle: "Party Clowns for Hire — Kids' Birthday Clowns",
     seoDescription:
-      "Book a professional party clown for kids' birthday parties, schools, libraries and festivals. Games, balloon twisting and big laughs.",
+      "Hire a professional party clown for kids' birthday parties, schools, libraries and festivals — games, music, dancing and balloon twisting. Get a free quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire a clown for a birthday party?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "What does a party clown do?",
+        a: `Our clowns make a big entrance, then run interactive games, music and dancing, and twist balloon swords, animals and hats for every guest to take home — so you can enjoy the party instead of running it.`,
+      },
+      {
+        q: "Are your clowns good for toddlers and young kids?",
+        a: `Yes. Every visit is built around the kids, from toddlers' birthdays to family festivals, and the clown keeps the energy right for the age of the crowd.`,
+      },
+      {
+        q: "Can I add face painting or balloon décor?",
+        a: `Yes. Book a clown together with a face painter or balloon twister, or add balloon décor, and the whole party is covered with one inquiry.`,
+      },
+    ],
   },
   {
     slug: "jugglers",
@@ -305,9 +407,27 @@ export const acts: Act[] = [
       video("jugglers-camp-circle", 720, 1280, "Camp juggling show"),
       video("party-festival-juggling", 960, 720, "Festival juggling"),
     ],
-    seoTitle: "Jugglers for Hire — Juggling & Circus Shows",
+    seoTitle: "Hire a Juggler — Juggling, Unicycle & Circus Shows",
     seoDescription:
-      "Book a juggler for libraries, schools, camps, birthday parties and festivals. Juggling, unicycle and circus-skills shows.",
+      "Book a juggler for libraries, schools, camps, birthday parties and festivals: fast, funny juggling, unicycle and German wheel shows. Get a free quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire a juggler?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "What happens in a juggling show?",
+        a: `Clubs, rings and balancing acts, unicycle tricks and German wheel stunts, with plenty of volunteers pulled from the audience so kids become part of the show.`,
+      },
+      {
+        q: "Is a juggler a good fit for a library, school or camp?",
+        a: `Yes. Our jugglers regularly perform at libraries, schools, camps and summer programs, as well as banquets, birthday parties and festivals.`,
+      },
+      {
+        q: "Can a juggling show be indoors or outdoors?",
+        a: `Both. Shows scale from an intimate library hour to a festival stage, and can be a set show or strolling entertainment.`,
+      },
+    ],
   },
   {
     slug: "face-painters-balloon-twisters",
@@ -343,7 +463,25 @@ export const acts: Act[] = [
     videos: [],
     seoTitle: "Face Painters & Balloon Twisters for Hire",
     seoDescription:
-      "Book face painters and balloon twisters for kids' parties, schools, festivals and corporate events. Balloon décor available.",
+      "Hire face painters and balloon twisters for kids' parties, schools, festivals and corporate events — face art, balloon animals and balloon décor. Free quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire a face painter or balloon twister?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "What face painting designs do you offer?",
+        a: `Everything from quick cheek art to full designs — butterflies, superheroes, tigers, sugar skulls and more — for kids and adults.`,
+      },
+      {
+        q: "What can your balloon twisters make?",
+        a: `Take-home swords, animals, hats and characters, plus balloon décor: columns, walls, centerpieces and full-size character sculptures.`,
+      },
+      {
+        q: "Can I book a face painter and a balloon twister for the same event?",
+        a: `Yes, and it's one of the most popular combinations for birthday parties, school events and festivals. One inquiry covers both.`,
+      },
+    ],
   },
   {
     slug: "magicians",
@@ -352,7 +490,7 @@ export const acts: Act[] = [
     kicker: "Magic & illusion",
     headline: "The trick they'll still be trying to figure out.",
     intro:
-      "Close-up and stage magicians who leave guests of every age asking \u201chow did they do that?\u201d \u2014 from birthday-party magic shows to strolling sleight of hand at corporate events.",
+      "Close-up and stage magicians who leave guests of every age asking “how did they do that?” — from birthday-party magic shows to strolling sleight of hand at corporate events.",
     body: [
       "For kids, our magicians build a show around the birthday child: comedy, audience volunteers and a big finish that gets the whole room cheering. For grown-up crowds, it's close-up card magic and mind reading performed right in guests' hands.",
       "Book a stage show, strolling close-up magic during cocktail hour, or both.",
@@ -369,9 +507,27 @@ export const acts: Act[] = [
     hero: img("roster", 9, "Magician presenting a floating ace of spades under a spotlight"),
     gallery: [],
     videos: [],
-    seoTitle: "Magicians for Hire — Kids' Magic Shows & Close-Up Magic",
+    seoTitle: "Magician for Hire — Kids' Magic Shows & Close-Up Magic",
     seoDescription:
-      "Book a magician for kids' birthday parties, corporate events, schools and weddings. Stage shows and strolling close-up magic.",
+      "Book a magician for kids' birthday parties, corporate events, schools and weddings. Stage shows and strolling close-up magic. Get a free quote.",
+    faqs: [
+      {
+        q: "How much does it cost to hire a magician?",
+        a: `It depends on how long you need the performer, the date and where your event is. Tell us about your event and we'll send one clear, all-in price — the quote is free with no obligation. Call or text ${site.phone} or request a quote online.`,
+      },
+      {
+        q: "What happens in a kids' birthday magic show?",
+        a: `The show is built around the birthday child: comedy, audience volunteers and a big finish that gets the whole room cheering.`,
+      },
+      {
+        q: "Do you have magicians for adult and corporate events?",
+        a: `Yes. Strolling close-up magic — cards, coins and mind reading performed right in guests' hands — is a favorite for cocktail hours, company parties and weddings.`,
+      },
+      {
+        q: "Can I book a magician for a school or festival?",
+        a: `Yes. Book a featured stage show for schools, libraries, festivals and company events, or combine a stage show with strolling magic.`,
+      },
+    ],
   },
 ];
 

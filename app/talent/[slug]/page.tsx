@@ -7,6 +7,7 @@ import { Gallery } from "@/components/gallery";
 import { Videos } from "@/components/videos";
 import { ActCard } from "@/components/act-card";
 import { Cta } from "@/components/cta";
+import { Faq } from "@/components/home/faq";
 import { Container, Eyebrow } from "@/components/ui";
 import { Reveal, SplitHeading } from "@/components/motion";
 
@@ -42,13 +43,40 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
     .slice(0, 3);
   const ld = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: act.name,
-    serviceType: act.kicker,
-    description: act.intro,
-    url: `${site.url}/talent/${act.slug}`,
-    image: (act.gallery.length ? act.gallery.slice(0, 4) : [act.hero]).map((g) => `${site.url}${g.src}`),
-    provider: { "@id": `${site.url}/#business` },
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${site.url}/talent/${act.slug}#service`,
+        name: act.name,
+        serviceType: act.seoTitle.split(" — ")[0],
+        description: act.intro,
+        url: `${site.url}/talent/${act.slug}`,
+        image: (act.gallery.length ? act.gallery.slice(0, 4) : [act.hero]).map((g) => `${site.url}${g.src}`),
+        provider: { "@id": `${site.url}/#business` },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${act.name} packages`,
+          itemListElement: act.formats.map((f) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: f } })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${site.url}/talent/${act.slug}#faq`,
+        mainEntity: act.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Talent", item: `${site.url}/talent` },
+          { "@type": "ListItem", position: 3, name: act.name, item: `${site.url}/talent/${act.slug}` },
+        ],
+      },
+    ],
   };
 
   return (
@@ -100,7 +128,9 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
                 text="See it *live.*"
                 className="font-display text-[clamp(38px,5vw,68px)] font-extrabold leading-[0.95] tracking-[-0.045em]"
               />
-              <p className="hidden text-[14.5px] text-mist sm:block">{act.videos.length} performance video{act.videos.length === 1 ? "" : "s"}</p>
+              <p className="hidden text-[14.5px] text-mist sm:block">
+                {act.videos.length} performance video{act.videos.length === 1 ? "" : "s"}
+              </p>
             </div>
             <Videos videos={act.videos} />
           </Container>
@@ -121,6 +151,8 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
           </Container>
         </section>
       ) : null}
+
+      <Faq items={act.faqs} eyebrow={`${act.name} · FAQ`} heading="Questions, *answered.*" />
 
       <section className="border-t border-line py-24 sm:py-32">
         <Container>

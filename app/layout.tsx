@@ -26,7 +26,7 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Tribute Artists, Characters & Party Entertainers`,
+    default: `Hire MJ & Elvis Impersonators, Santa, Clowns & More | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — Book the act they'll talk about for years`,
+    title: `${site.name} — Tribute Artists, Santa, Superheroes & Party Entertainers`,
     description: site.description,
     url: site.url,
     locale: "en_US",
@@ -64,11 +64,19 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const business = {
   "@type": "EntertainmentBusiness",
   "@id": `${site.url}/#business`,
   name: site.name,
+  logo: `${site.url}/logo.png`,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: "+1-732-770-3573",
+    email: site.email,
+    availableLanguage: "English",
+  },
+  knowsAbout: acts.map((a) => a.seoTitle.split(" — ")[0]),
   url: site.url,
   telephone: "+1-732-770-3573",
   email: site.email,
@@ -84,6 +92,22 @@ const jsonLd = {
       itemOffered: { "@type": "Service", name: a.name, url: `${site.url}/talent/${a.slug}`, description: a.intro },
     })),
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    business,
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      publisher: { "@id": `${site.url}/#business` },
+      inLanguage: "en-US",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

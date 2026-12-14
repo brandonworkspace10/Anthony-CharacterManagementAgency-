@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${site.url}/talent/${a.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.9,
-    images: a.gallery.slice(0, 6).map((g) => `${site.url}${g.src}`),
+    images: (a.gallery.length ? a.gallery.slice(0, 6) : [a.hero]).map((g) => `${site.url}${g.src}`),
   }));
   return [...pages, ...talent];
 }

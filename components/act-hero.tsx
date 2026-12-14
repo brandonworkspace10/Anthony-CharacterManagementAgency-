@@ -18,7 +18,10 @@ export function ActHero({ act }: { act: Act }) {
 
   return (
     <section ref={ref} className="relative overflow-hidden pb-20 pt-32 sm:pt-40">
-      <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[70vh] w-[60vw] rounded-full bg-gold/[0.09] blur-[140px]" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 -top-40 h-[70vh] w-[60vw] rounded-full bg-gold/[0.09] blur-[140px]"
+      />
       <Container className="relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <motion.nav
@@ -35,16 +38,16 @@ export function ActHero({ act }: { act: Act }) {
             <span className="text-gold">{act.kicker}</span>
           </motion.nav>
 
-          <motion.p
+          <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.05, ease: EASE }}
             className="mt-8 text-[13px] font-semibold uppercase tracking-[0.22em] text-cream/60"
           >
             {act.name}
-          </motion.p>
+          </motion.h1>
           <SplitHeading
-            as="h1"
+            as="p"
             immediate
             delay={0.07}
             text={act.headline}

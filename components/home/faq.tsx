@@ -1,13 +1,20 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
-import { faqs } from "@/lib/faq";
+import { faqs as siteFaqs } from "@/lib/faq";
 import { site } from "@/lib/site";
 import { Container, Eyebrow } from "../ui";
-import { EASE, Reveal, SplitHeading } from "../motion";
+import { Reveal, SplitHeading } from "../motion";
 
-export function Faq() {
+export function Faq({
+  items = siteFaqs,
+  eyebrow = "Questions, answered",
+  heading = "Good to *know.*",
+}: {
+  items?: { q: string; a: string }[];
+  eyebrow?: string;
+  heading?: string;
+}) {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
   return (
@@ -15,16 +22,19 @@ export function Faq() {
       <Container className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal>
-            <Eyebrow>Questions, answered</Eyebrow>
+            <Eyebrow>{eyebrow}</Eyebrow>
           </Reveal>
           <SplitHeading
-            text="Good to *know.*"
+            text={heading}
             className="mt-5 font-display text-[clamp(40px,5vw,68px)] font-extrabold leading-[0.98] tracking-[-0.045em]"
           />
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-sm text-[16.5px] leading-relaxed text-mist">
               Still wondering about something? Call or text{" "}
-              <a href={site.phoneHref} className="font-semibold text-cream underline decoration-gold/50 underline-offset-4 hover:text-gold">
+              <a
+                href={site.phoneHref}
+                className="font-semibold text-cream underline decoration-gold/50 underline-offset-4 hover:text-gold"
+              >
                 {site.phone}
               </a>{" "}
               and talk to the people who actually book your performer.
@@ -33,7 +43,7 @@ export function Faq() {
         </div>
 
         <div className="border-t border-line">
-          {faqs.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i;
             const panel = `${base}-p${i}`;
             return (
@@ -67,21 +77,20 @@ export function Faq() {
                     </span>
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      id={panel}
-                      key="panel"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.33, ease: EASE }}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-2xl pb-7 pr-14 text-[16px] leading-relaxed text-mist">{f.a}</p>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
+                {/* Answers stay in the DOM when collapsed so search engines and AI answer tools can read them. */}
+                <div
+                  id={panel}
+                  role="region"
+                  aria-hidden={!isOpen}
+                  className={
+                    "grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out-expo)] " +
+                    (isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")
+                  }
+                >
+                  <div className="overflow-hidden" inert={!isOpen}>
+                    <p className="max-w-2xl pb-7 pr-14 text-[16px] leading-relaxed text-mist">{f.a}</p>
+                  </div>
+                </div>
               </Reveal>
             );
           })}

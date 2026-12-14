@@ -168,8 +168,8 @@ export function Hero() {
             transition={{ duration: 0.54, delay: 0.38, ease: EASE }}
             className="mt-7 max-w-[540px] text-[17px] leading-relaxed text-mist sm:text-[18.5px]"
           >
-            Need one character or a whole cast? Just call — we&apos;ll provide as many performers as your event needs
-            and handle every detail from first call to final bow.
+            Michael Jackson and Elvis tributes, Santa, superheroes, clowns, jugglers, magicians and face painters — one
+            character or a whole cast. Just call, and we&apos;ll handle every detail from first call to final bow.
           </motion.p>
 
           {/* Quick finder */}
