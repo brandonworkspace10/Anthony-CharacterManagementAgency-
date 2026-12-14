@@ -44,7 +44,12 @@ export async function POST(req: Request) {
   } else {
     lead = {
       kind: "quote",
-      acts: Array.isArray(body.acts) ? body.acts.map((a) => clean(a, 120)).filter(Boolean).slice(0, 10) : [],
+      acts: Array.isArray(body.acts)
+        ? body.acts
+            .map((a) => clean(a, 120))
+            .filter(Boolean)
+            .slice(0, 10)
+        : [],
       count: clean(body.count, 40),
       occasion: clean(body.occasion, 120),
       date: clean(body.date, 40),
@@ -69,19 +74,29 @@ export async function POST(req: Request) {
 
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
-    try {
-      const r = await fetch("https://api.resend.com/emails", {
+    const fallbackFrom = `${site.name} <onboarding@resend.dev>`;
+    const send = (from: string) =>
+      fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: process.env.LEAD_FROM_EMAIL ?? `${site.name} <onboarding@resend.dev>`,
-          to: (process.env.LEAD_TO_EMAIL ?? site.email).split(",").map((s) => s.trim()),
+          from,
+          to: (process.env.LEAD_TO_EMAIL || site.email).split(",").map((s) => s.trim()),
           reply_to: lead.email,
           subject,
           text,
           html: `<pre style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;white-space:pre-wrap">${escapeHtml(text)}</pre>`,
         }),
       });
+    try {
+      const from = process.env.LEAD_FROM_EMAIL || fallbackFrom;
+      let r = await send(from);
+      // A sender on a domain that isn't verified in Resend yet is rejected (403/422).
+      // Retry from Resend's shared sender so the lead still arrives.
+      if (!r.ok && (r.status === 403 || r.status === 422) && from !== fallbackFrom) {
+        console.error("[lead] resend rejected sender", from, r.status, await r.text());
+        r = await send(fallbackFrom);
+      }
       delivered ||= r.ok;
       if (!r.ok) console.error("[lead] resend failed", r.status, await r.text());
     } catch (e) {
