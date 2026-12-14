@@ -4,7 +4,7 @@ export const site = {
   tagline: "Your event. Our entertainment.",
   description:
     "Hire Michael Jackson & Elvis impersonators, Santa, superheroes, clowns, jugglers, magicians, face painters and balloon twisters — one performer or a whole cast.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://eastcoastentertainment123.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bdaentertainment123.com",
   phone: "(732) 770-3573",
   phoneHref: "tel:+17327703573",
   smsHref: "sms:+17327703573",
