@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/share";
 import { Suspense } from "react";
 import { QuoteForm, QuoteFormFromUrl } from "@/components/quote-form";
 import { Container, Eyebrow, PhoneIcon } from "@/components/ui";
@@ -9,6 +10,11 @@ export const metadata: Metadata = {
   title: "Get a Free Entertainment Quote",
   description:
     "Request a free, no-obligation quote for tribute artists, Santa, superheroes, clowns, jugglers, magicians and face painters — one performer or a full cast.",
+  ...share(
+    "/book",
+    "Get a Free Entertainment Quote | BDA",
+    "Request a free, no-obligation quote for tribute artists, Santa, superheroes, clowns, jugglers, magicians and face painters — one performer or a full cast.",
+  ),
   alternates: { canonical: "/book" },
 };
 
@@ -21,7 +27,10 @@ const promises = [
 export default function BookPage() {
   return (
     <section className="relative overflow-hidden pb-28 pt-36 sm:pt-44">
-      <div aria-hidden className="pointer-events-none absolute -top-40 right-0 h-[60vh] w-[60vw] rounded-full bg-gold/[0.08] blur-[140px]" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 right-0 h-[60vh] w-[60vw] rounded-full bg-gold/[0.08] blur-[140px]"
+      />
       <Container className="relative grid gap-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal>
@@ -36,8 +45,7 @@ export default function BookPage() {
           />
           <Reveal delay={0.17}>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-mist">
-              Three quick steps. We&apos;ll check performer availability for your date and come back with a clear
-              quote.
+              Three quick steps. We&apos;ll check performer availability for your date and come back with a clear quote.
             </p>
           </Reveal>
           <ul className="mt-10 grid gap-5">
@@ -62,7 +70,10 @@ export default function BookPage() {
               </a>
               <p className="mt-1 text-[14px] text-mist">
                 Or email{" "}
-                <a href={site.emailHref} className="text-cream underline decoration-white/20 underline-offset-4 hover:text-gold">
+                <a
+                  href={site.emailHref}
+                  className="text-cream underline decoration-white/20 underline-offset-4 hover:text-gold"
+                >
                   {site.email}
                 </a>
               </p>

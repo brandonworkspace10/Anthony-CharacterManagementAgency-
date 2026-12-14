@@ -7,6 +7,7 @@ import { MotionProvider } from "@/components/motion-provider";
 import { PrefetchRoutes } from "@/components/prefetch";
 import { acts } from "@/lib/acts";
 import { site } from "@/lib/site";
+import { share } from "@/lib/share";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -44,15 +45,7 @@ export const metadata: Metadata = {
     "kids party entertainers",
     "corporate event entertainment",
   ],
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: `${site.name} — Tribute Artists, Santa, Superheroes & Party Entertainers`,
-    description: site.description,
-    url: site.url,
-    locale: "en_US",
-  },
-  twitter: { card: "summary_large_image" },
+  ...share("/", `${site.name} — Tribute Artists, Santa, Superheroes & Party Entertainers`, site.description),
   alternates: { canonical: "/" },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { acts, getAct } from "@/lib/acts";
 import { site } from "@/lib/site";
+import { share } from "@/lib/share";
 import { ActHero, MobileBookBar } from "@/components/act-hero";
 import { Gallery } from "@/components/gallery";
 import { Videos } from "@/components/videos";
@@ -23,11 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/talent/[slug]">):
     title: act.seoTitle,
     description: act.seoDescription,
     alternates: { canonical: `/talent/${act.slug}` },
-    openGraph: {
-      title: `${act.name} | ${site.name}`,
-      description: act.seoDescription,
-      images: [{ url: act.hero.src, width: act.hero.w, height: act.hero.h, alt: act.hero.alt }],
-    },
+    ...share(`/talent/${act.slug}`, `${act.name} | ${site.name}`, act.seoDescription, {
+      url: `/og/${act.slug}.jpg`,
+      alt: `${act.name} — ${act.headline}`,
+    }),
   };
 }
 

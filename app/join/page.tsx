@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/share";
 import { JoinForm } from "@/components/join-form";
 import { Container, Eyebrow } from "@/components/ui";
 import { Reveal, SplitHeading } from "@/components/motion";
@@ -7,6 +8,11 @@ export const metadata: Metadata = {
   title: "Join the Roster — Performers Wanted",
   description:
     "Tribute artists, costumed characters, clowns, jugglers, face painters and balloon twisters: apply to join the BDA roster.",
+  ...share(
+    "/join",
+    "Join the Roster — Performers Wanted | BDA",
+    "Tribute artists, costumed characters, clowns, jugglers, face painters and balloon twisters: apply to join the BDA roster.",
+  ),
   alternates: { canonical: "/join" },
 };
 
@@ -19,7 +25,10 @@ const perks = [
 export default function JoinPage() {
   return (
     <section className="relative overflow-hidden pb-28 pt-36 sm:pt-44">
-      <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[60vh] w-[60vw] rounded-full bg-ruby/[0.08] blur-[140px]" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 -top-40 h-[60vh] w-[60vw] rounded-full bg-ruby/[0.08] blur-[140px]"
+      />
       <Container className="relative grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
           <Reveal>
