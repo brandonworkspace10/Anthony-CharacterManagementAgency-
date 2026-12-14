@@ -87,45 +87,14 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
       />
       <ActHero act={act} />
 
-      <section className="border-t border-line py-24 sm:py-32">
-        <Container className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-          <div>
-            <Reveal>
-              <Eyebrow>What to expect</Eyebrow>
-            </Reveal>
-            <div className="mt-6 space-y-5">
-              {act.body.map((p, i) => (
-                <Reveal key={i} delay={0.04 * i}>
-                  <p className="text-[18px] leading-relaxed text-cream/85 text-pretty">{p}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-          <ul className="grid gap-4">
-            {act.highlights.map((h, i) => (
-              <Reveal
-                as="li"
-                key={h.title}
-                delay={i * 0.08}
-                className="flex gap-5 rounded-[24px] border border-line bg-ink-2 p-7"
-              >
-                <span className="font-display text-[15px] font-bold text-gold">0{i + 1}</span>
-                <div>
-                  <p className="font-display text-[22px] font-bold leading-tight tracking-[-0.03em]">{h.title}</p>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-mist">{h.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
       {act.videos.length ? (
-        <section className="py-20 sm:py-28">
+        <section className="border-t border-line py-20 sm:py-28">
           <Container>
             <div className="mb-10 flex items-end justify-between gap-6">
               <SplitHeading
-                text="See it *live.*"
+                text={
+                  act.slug === "jugglers" || act.slug === "michael-jackson-tribute" ? "Video gallery" : "See it *live.*"
+                }
                 className="font-display text-[clamp(38px,5vw,68px)] font-extrabold leading-[0.95] tracking-[-0.045em]"
               />
               <p className="hidden text-[14.5px] text-mist sm:block">
@@ -138,11 +107,11 @@ export default async function ActPage({ params }: PageProps<"/talent/[slug]">) {
       ) : null}
 
       {act.gallery.length ? (
-        <section className="py-20 sm:py-28">
+        <section className={"py-20 sm:py-28" + (act.videos.length ? "" : " border-t border-line")}>
           <Container>
             <div className="mb-10 flex items-end justify-between gap-6">
               <SplitHeading
-                text="From *real events.*"
+                text="Gallery"
                 className="font-display text-[clamp(38px,5vw,68px)] font-extrabold leading-[0.95] tracking-[-0.045em]"
               />
               <p className="hidden text-[14.5px] text-mist sm:block">{act.gallery.length} photos · tap to enlarge</p>
